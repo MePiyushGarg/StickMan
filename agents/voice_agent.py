@@ -26,7 +26,7 @@ def tts_edge(text, out_mp3, voice, rate):
             com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
         except TypeError:  # older edge-tts: WordBoundary is already the default
             com = edge_tts.Communicate(text, voice, rate=rate)
-        words = []
+        words, sents = [], []
         with open(out_mp3, "wb") as f:
             async for ch in com.stream():
                 if ch["type"] == "audio":
@@ -34,6 +34,18 @@ def tts_edge(text, out_mp3, voice, rate):
                 elif ch["type"] == "WordBoundary":
                     s = ch["offset"] / 1e7
                     words.append({"w": ch["text"], "s": s, "e": s + ch["duration"] / 1e7})
+                elif ch["type"] == "SentenceBoundary":  # newer service versions only send these
+                    s = ch["offset"] / 1e7
+                    sents.append((ch["text"], s, s + ch["duration"] / 1e7))
+        if not words and sents:  # spread each sentence's words across its time span
+            for t, s0, e0 in sents:
+                ws = t.split()
+                tot = sum(len(w) for w in ws) or 1
+                cur = s0
+                for w in ws:
+                    d = (e0 - s0) * len(w) / tot
+                    words.append({"w": w, "s": cur, "e": cur + d})
+                    cur += d
         return words
 
     return asyncio.run(go())

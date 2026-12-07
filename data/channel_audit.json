@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:41:02.343896Z",
+  "generated_at": "2026-12-07T12:55:51.631821Z",
   "channel": {
     "id": "UCSfjZckJdMPau_8VJQxBQvg",
     "title": "Stick Riot",
@@ -29,68 +29,5 @@
     "subscribersGained"
   ],
   "geography": [],
-  "swipe_away_note": "The public APIs do not expose Shorts swipe-away rate. averageViewPercentage is used as the closest retention proxy.",
-  "positioning": "Stick Riot is starting fresh with zero baseline data, meaning the channel can immediately anchor its identity in Curiosity and Comparisons. Proven stickman formats in this sub-niche thrive by contrasting extreme scales, financial disparities, or hidden psychological facts using rapid visual transformations. By leveraging high-contrast noir blueprints and neon-yellow focal points, the channel will instantly capture attention during the critical 1-second swipe window. This visual hook combined with relentless curiosity loops will drive high retention across global English markets.",
-  "theme_options": [
-    {
-      "name": "Noir Blueprint",
-      "hero": {
-        "name": "Riot Vector",
-        "accessory": "glow_eyes",
-        "stroke_width": 14,
-        "head_radius": 70,
-        "glow": true
-      },
-      "palette": {
-        "background": "#121212",
-        "grid": "#222222",
-        "stroke": "#FFFFFF",
-        "accent": "#FFEA00"
-      },
-      "audio": {
-        "intro_sfx": "whoosh",
-        "default_mood": "curious"
-      }
-    },
-    {
-      "name": "Cyberpunk Ledger",
-      "hero": {
-        "name": "Glitch Stick",
-        "accessory": "cap",
-        "stroke_width": 16,
-        "head_radius": 75,
-        "glow": true
-      },
-      "palette": {
-        "background": "#0B0F19",
-        "grid": "#1A233A",
-        "stroke": "#E0E6ED",
-        "accent": "#00FF66"
-      },
-      "audio": {
-        "intro_sfx": "pop",
-        "default_mood": "tense"
-      }
-    },
-    {
-      "name": "Midnight Monochrome",
-      "hero": {
-        "name": "Shadow Sketch",
-        "accessory": "scarf",
-        "stroke_width": 12,
-        "head_radius": 65,
-        "glow": false
-      },
-      "palette": {
-        "background": "#000000",
-        "grid": "#1A1A1A",
-        "stroke": "#F0F0F0",
-        "accent": "#FF3333"
-      },
-      "audio": {
-        "intro_sfx": "vine_boom",
-        "default_mood": "dark"
-      }
-    }
-  ]
+  "swipe_away_note": "The public APIs do not expose Shorts swipe-away rate. averageViewPercentage is used as the closest retention proxy."
 }

@@ -21,10 +21,10 @@
         "deep questions"
       ],
       "seo_cluster": "mindset comparison",
-      "status": "failed",
-      "attempts": 2,
-      "video_id": null,
-      "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "7I-89seW2kI",
+      "error": null
     },
     {
       "id": "2026-12-08-s2-the-1-vs-the-99-sleeping-hab",
@@ -43,10 +43,10 @@
         "daily habits"
       ],
       "seo_cluster": "habit comparison",
-      "status": "failed",
-      "attempts": 2,
+      "status": "pending",
+      "attempts": 0,
       "video_id": null,
-      "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
+      "error": null
     },
     {
       "id": "2026-12-08-s3-what-1-vs-1-000-000-coffee-b",
@@ -65,10 +65,10 @@
         "financial levels"
       ],
       "seo_cluster": "luxury scale",
-      "status": "failed",
-      "attempts": 2,
+      "status": "pending",
+      "attempts": 0,
       "video_id": null,
-      "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
+      "error": null
     },
     {
       "id": "2026-12-09-s1-introvert-vs-extrovert-at-a-",
