@@ -1,0 +1,80 @@
+name: Daily video factory
+
+on:
+  schedule:
+    - cron: "30 14 * * *"      # 14:30 UTC daily; renders + schedules every slot publishing in the next 48 h
+    # For 3 smaller runs instead (one video each), add two more crons and set MAX_VIDEOS: "1" below.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render + QA only, skip the YouTube upload"
+        type: boolean
+        default: false
+      max_videos:
+        description: "Max videos this run"
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stickman-factory
+  cancel-in-progress: false
+
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'gemini' }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'edge' }}   # 'edge' = free, 'elevenlabs' = paid
+      TTS_API_KEY: ${{ secrets.TTS_API_KEY }}
+      MAX_VIDEOS: ${{ github.event.inputs.max_videos || '3' }}
+      DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install ffmpeg, fonts and Python deps
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Snapshot view velocity of recent uploads
+        continue-on-error: true
+        run: python -m agents.peak_time_optimizer --snapshot
+
+      - name: Run the 7-agent pipeline
+        run: python run_pipeline.py
+
+      - name: Upload QA reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-and-logs
+          path: |
+            work/*/qa.json
+            work/*/ffmpeg_visual.log
+            data/errors.log
+          if-no-files-found: ignore
+
+      - name: Commit schedule status, INDEX.md and ledger
+        if: always()
+        run: |
+          git config user.name  "stickman-factory[bot]"
+          git config user.email "stickman-factory@users.noreply.github.com"
+          git add data config
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "chore(daily): publish log $(date -u +%F) [skip ci]"
+          git pull --rebase --autostash
+          git push
