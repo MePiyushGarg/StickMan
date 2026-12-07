@@ -1,18 +1,18 @@
 {
-  "locked": false,
+  "locked": true,
   "name": "Noir Blueprint",
   "hero": {
-    "name": "Sketch",
-    "accessory": "scarf",
+    "name": "Riot Vector",
+    "accessory": "glow_eyes",
     "stroke_width": 14,
     "head_radius": 70,
     "glow": true
   },
   "palette": {
-    "background": "#14171C",
-    "grid": "#1F242C",
+    "background": "#121212",
+    "grid": "#222222",
     "stroke": "#FFFFFF",
-    "accent": "#FFE600"
+    "accent": "#FFEA00"
   },
   "grid": true,
   "captions": {
@@ -24,7 +24,12 @@
     "stroke_px": 8,
     "max_words_per_line": 3,
     "y_center": 0.64,
-    "safe_zone": {"top": 0.12, "bottom": 0.28, "left": 0.06, "right": 0.16}
+    "safe_zone": {
+      "top": 0.12,
+      "bottom": 0.28,
+      "left": 0.06,
+      "right": 0.16
+    }
   },
   "audio": {
     "intro_sfx": "whoosh",
@@ -33,6 +38,6 @@
       "edge_rate": "+8%",
       "elevenlabs_voice_id": "pNInz6obpgDQGcFmaJgB"
     },
-    "default_mood": "lofi"
+    "default_mood": "curious"
   }
 }

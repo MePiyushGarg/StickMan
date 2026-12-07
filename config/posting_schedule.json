@@ -4,13 +4,26 @@
   "first_publish_date": null,
   "lead_minutes": 30,
   "slots": [
-    {"slot": 1, "local_time": "09:00"},
-    {"slot": 2, "local_time": "14:00"},
-    {"slot": 3, "local_time": "19:30"}
+    {
+      "slot": 1,
+      "local_time": "09:00"
+    },
+    {
+      "slot": 2,
+      "local_time": "14:00"
+    },
+    {
+      "slot": 3,
+      "local_time": "19:30"
+    }
   ],
-  "baseline_slots": ["09:00", "14:00", "19:30"],
+  "baseline_slots": [
+    "09:00",
+    "14:00",
+    "19:30"
+  ],
   "peak_windows": [],
   "source": "baseline",
-  "updated_at": null,
+  "updated_at": "2026-12-07T11:43:08Z",
   "history": []
 }
