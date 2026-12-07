@@ -22,6 +22,13 @@ DEFAULT_MODELS = {
 RETRY_STATUS = {404, 408, 429, 500, 502, 503, 504}
 
 
+def _scrub(s):
+    """Remove API keys from any text before it can reach logs or committed files."""
+    s = re.sub(r"(key|token|secret)=[^&\s'\"]+", r"\1=***", str(s), flags=re.I)
+    k = os.getenv("LLM_API_KEY", "")
+    return s.replace(k, "***") if len(k) > 6 else s
+
+
 def _extract_json(text):
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.S)
@@ -78,12 +85,13 @@ def generate_json(system, prompt, temperature=0.8, retries=8):
         try:
             return _extract_json(_call(provider, model, system, prompt, temperature))
         except requests.HTTPError as e:
-            last = f"{model}: {e}"
             code = e.response.status_code if e.response is not None else 0
+            last = f"{model}: HTTP {code}"  # never put str(e) here: it contains the URL with ?key=
             if code not in RETRY_STATUS:  # bad key / bad request: retrying will not help
-                raise RuntimeError(f"LLM request rejected ({code}) by {model}: {e.response.text[:300]}") from e
+                raise RuntimeError(f"LLM request rejected (HTTP {code}) by {model}: "
+                                   f"{_scrub(e.response.text[:300])}") from None
         except Exception as e:  # network, bad JSON, empty candidates
-            last = f"{model}: {e}"
+            last = f"{model}: {_scrub(str(e))}"
         wait = min(60, 5 * 2 ** (i // len(models)))
         print(f"[llm] attempt {i + 1}/{retries} failed ({last[:160]}); retrying in {wait}s", flush=True)
         time.sleep(wait)
