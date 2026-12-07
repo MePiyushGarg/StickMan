@@ -43,10 +43,10 @@
         "daily habits"
       ],
       "seo_cluster": "habit comparison",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
     },
     {
       "id": "2026-12-08-s3-what-1-vs-1-000-000-coffee-b",
