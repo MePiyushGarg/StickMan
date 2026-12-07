@@ -22,9 +22,9 @@
       ],
       "seo_cluster": "mindset comparison",
       "status": "failed",
-      "attempts": 1,
+      "attempts": 2,
       "video_id": null,
-      "error": "FileExistsError: [Errno 17] File exists: '/home/runner/work/StickMan/StickMan/assets/sfx'"
+      "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
     },
     {
       "id": "2026-12-08-s2-the-1-vs-the-99-sleeping-hab",
@@ -44,7 +44,7 @@
       ],
       "seo_cluster": "habit comparison",
       "status": "failed",
-      "attempts": 1,
+      "attempts": 2,
       "video_id": null,
       "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
     },
@@ -66,9 +66,9 @@
       ],
       "seo_cluster": "luxury scale",
       "status": "failed",
-      "attempts": 1,
+      "attempts": 2,
       "video_id": null,
-      "error": "FileExistsError: [Errno 17] File exists: '/home/runner/work/StickMan/StickMan/assets/sfx'"
+      "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
     },
     {
       "id": "2026-12-09-s1-introvert-vs-extrovert-at-a-",

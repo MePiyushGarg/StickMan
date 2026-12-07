@@ -1,3 +1,6 @@
 2026-12-07T12:09:05.177387+00:00 2026-12-08-s1-intelligence-vs-wisdom-vs-kn FileExistsError: [Errno 17] File exists: '/home/runner/work/StickMan/StickMan/assets/sfx'
 2026-12-07T12:10:49.598070+00:00 2026-12-08-s2-the-1-vs-the-99-sleeping-hab RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404
 2026-12-07T12:11:50.457006+00:00 2026-12-08-s3-what-1-vs-1-000-000-coffee-b FileExistsError: [Errno 17] File exists: '/home/runner/work/StickMan/StickMan/assets/sfx'
+2026-12-07T12:18:05.327814+00:00 2026-12-08-s1-intelligence-vs-wisdom-vs-kn RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404
+2026-12-07T12:19:19.903972+00:00 2026-12-08-s2-the-1-vs-the-99-sleeping-hab RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404
+2026-12-07T12:21:53.953672+00:00 2026-12-08-s3-what-1-vs-1-000-000-coffee-b RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404
