@@ -1,0 +1,11 @@
+{
+  "channel_id": "",
+  "niche": "Curiosity & Comparisons",
+  "audience": "Global English (US/UK/India)",
+  "language": "English",
+  "signature_visual_theme": "Noir Blueprint - glowing neon-yellow and white stickman on matte charcoal grid background",
+  "videos_per_day": 3,
+  "reddit_subs": ["AskReddit", "TodayILearned", "Showerthoughts", "psychology", "personalfinance"],
+  "trend_seed_queries": ["stickman shorts", "stickman story", "stickman animation psychology", "stickman money story"],
+  "notes": "Edit this file before the first run. Leave signature_visual_theme empty to let the Brand Agent pick from 3 options."
+}

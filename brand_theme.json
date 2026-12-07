@@ -1,0 +1,38 @@
+{
+  "locked": false,
+  "name": "Noir Blueprint",
+  "hero": {
+    "name": "Sketch",
+    "accessory": "scarf",
+    "stroke_width": 14,
+    "head_radius": 70,
+    "glow": true
+  },
+  "palette": {
+    "background": "#14171C",
+    "grid": "#1F242C",
+    "stroke": "#FFFFFF",
+    "accent": "#FFE600"
+  },
+  "grid": true,
+  "captions": {
+    "font": "assets/fonts/Anton-Regular.ttf",
+    "size": 92,
+    "text_color": "#FFFFFF",
+    "highlight_color": "#FFE600",
+    "stroke_color": "#000000",
+    "stroke_px": 8,
+    "max_words_per_line": 3,
+    "y_center": 0.64,
+    "safe_zone": {"top": 0.12, "bottom": 0.28, "left": 0.06, "right": 0.16}
+  },
+  "audio": {
+    "intro_sfx": "whoosh",
+    "voice": {
+      "edge_voice": "en-US-GuyNeural",
+      "edge_rate": "+8%",
+      "elevenlabs_voice_id": "pNInz6obpgDQGcFmaJgB"
+    },
+    "default_mood": "lofi"
+  }
+}
