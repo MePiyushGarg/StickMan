@@ -1,0 +1,99 @@
+"""Agent 6 - Composer & Quality Gatekeeper.
+
+compose(): visual.mp4 + mix.wav -> final.mp4 (FFmpeg vignette pass, AAC audio)
+qa():      duration 25-58 s, A/V sync, no black frames, subtitle legibility, loudness
+Writes work/<id>/qa.json. The orchestrator retries up to 2 times on failure.
+"""
+import json
+import re
+import subprocess
+import sys
+
+from PIL import Image
+
+from .common import DATA, jload, jsave, log, probe_duration, run as sh, theme, workdir
+
+
+def compose(item):
+    wd = workdir(item["id"])
+    sh(["ffmpeg", "-y", "-i", wd / "visual.mp4", "-i", wd / "mix.wav", "-map", "0:v", "-map", "1:a",
+         "-vf", "vignette=PI/6", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+         "-movflags", "+faststart", wd / "final.mp4"])
+
+
+def _lum(hexs):
+    h = hexs.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def _contrast(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def qa(item):
+    wd = workdir(item["id"])
+    final, th, tm = wd / "final.mp4", theme(), jload(wd / "timing.json")
+    checks = {}
+
+    dur = probe_duration(final)
+    checks["duration"] = {"ok": 25 <= dur <= 58, "value": round(dur, 2)}
+
+    def stream_dur(sel):
+        r = sh(["ffprobe", "-v", "error", "-select_streams", sel, "-show_entries", "stream=duration",
+                 "-of", "default=nw=1:nk=1", final])
+        return float(r.stdout.strip())
+
+    diff = abs(stream_dur("v:0") - stream_dur("a:0"))
+    checks["av_sync"] = {"ok": diff < 0.5, "value": round(diff, 3)}
+
+    r = subprocess.run(["ffmpeg", "-i", str(final), "-vf", "blackdetect=d=0.4:pix_th=0.04", "-an",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    black = sum(float(x) for x in re.findall(r"black_duration:([\d.]+)", r.stderr))
+    checks["black_frames"] = {"ok": black < 0.8, "value": round(black, 2)}
+
+    r = subprocess.run(["ffmpeg", "-i", str(final), "-af", "loudnorm=I=-14:print_format=json", "-vn",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*input_i[^{}]*\}", r.stderr, flags=re.S)
+    lufs = float(json.loads(m.group(0))["input_i"]) if m else None
+    checks["loudness"] = {"ok": lufs is not None and -17 <= lufs <= -11, "value": lufs}
+
+    cap = th["captions"]
+    contrast = min(_contrast(cap["text_color"], cap.get("stroke_color", "#000000")),
+                   _contrast(cap["highlight_color"], cap.get("stroke_color", "#000000")))
+    legible = cap["size"] >= 70 and contrast >= 4.5 and len(tm["words"]) >= 60
+    frame_ok = False
+    if legible:  # sample a frame while a word is on screen; caption band must contain bright pixels
+        w = tm["words"][min(10, len(tm["words"]) - 1)]
+        tmid = (w["s"] + w["e"]) / 2
+        png = wd / "qa_frame.png"
+        sh(["ffmpeg", "-y", "-ss", f"{tmid:.2f}", "-i", final, "-frames:v", "1", png])
+        im = Image.open(png).convert("L")
+        y0 = int((cap["y_center"] - 0.05) * im.height)
+        band = im.crop((0, y0, im.width, y0 + int(0.1 * im.height)))
+        frame_ok = sum(1 for p in band.getdata() if p > 200) > 800
+    checks["subtitles"] = {"ok": legible and frame_ok, "contrast": round(contrast, 1), "frame_has_text": frame_ok}
+
+    safe = th["captions"]["safe_zone"]
+    checks["safe_zone"] = {"ok": cap["y_center"] <= 1 - safe["bottom"] - 0.03}
+
+    passed = all(c["ok"] for c in checks.values())
+    res = {"passed": passed, "checks": checks}
+    jsave(wd / "qa.json", res)
+    log("QA", "PASSED" if passed else "FAILED", {k: v["ok"] for k, v in checks.items()})
+    return res
+
+
+def run_agent(item):
+    compose(item)
+    return qa(item)
+
+
+run = run_agent
+
+if __name__ == "__main__":
+    sched = jload(DATA / "weekly_schedule.json")
+    run_agent(next(i for i in sched["items"] if i["id"] == sys.argv[1]))
