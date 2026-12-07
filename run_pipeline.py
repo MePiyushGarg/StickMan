@@ -6,6 +6,7 @@ QA failure policy: retry 1 re-renders visuals/audio; retry 2 rewrites the script
 """
 import datetime as dt
 import os
+import re
 import shutil
 import traceback
 
@@ -14,6 +15,17 @@ from agents import (audio_agent, composer_qa, hook_agent, motion_agent, publishe
 from agents.common import DATA, jload, jsave, log, now_utc, parse_iso, workdir
 
 MAX_RETRIES = 2
+SECRET_ENV = ["LLM_API_KEY", "TTS_API_KEY", "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"]
+
+
+def redact(s):
+    """Strip secrets from text before it is written to committed files (GitHub blocks pushes that contain them)."""
+    s = re.sub(r"(key|token|secret)=[^&\s'\"]+", r"\1=***", str(s), flags=re.I)
+    for k in SECRET_ENV:
+        v = os.getenv(k, "")
+        if len(v) > 6:
+            s = s.replace(v, "***")
+    return s
 
 
 def due(items):
@@ -57,13 +69,13 @@ def main():
                 err = "QA failed: " + ", ".join(k for k, v in res["checks"].items() if not v["ok"])
                 log(f"{live['id']} {err} (attempt {attempt + 1}/{MAX_RETRIES + 1})")
             else:
-                live["status"], live["error"] = "failed", err
+                live["status"], live["error"] = "failed", redact(err)
         except Exception as e:
             traceback.print_exc()
-            live["status"], live["error"] = "failed", f"{type(e).__name__}: {e}"[:400]
+            live["status"], live["error"] = "failed", redact(f"{type(e).__name__}: {e}")[:400]
         if live["status"] == "failed":
             with open(DATA / "errors.log", "a", encoding="utf-8") as f:
-                f.write(f"{now_utc().isoformat()} {live['id']} {live['error']}\n")
+                f.write(f"{now_utc().isoformat()} {live['id']} {redact(live['error'])}\n")
         jsave(DATA / "weekly_schedule.json", sched)  # persist after every video
         if live["status"] == "scheduled":
             shutil.rmtree(workdir(live["id"]), ignore_errors=True)
