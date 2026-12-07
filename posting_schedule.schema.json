@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "posting_schedule",
+  "type": "object",
+  "required": ["timezone", "phase", "lead_minutes", "slots", "baseline_slots", "source"],
+  "properties": {
+    "timezone": {"type": "string", "description": "IANA zone of the target audience, e.g. America/New_York"},
+    "phase": {"enum": ["A", "B"], "description": "A = week-1 baseline, B = analytics-calibrated"},
+    "first_publish_date": {"type": ["string", "null"], "format": "date"},
+    "lead_minutes": {"type": "integer", "default": 30, "description": "Publish this many minutes before each peak window"},
+    "slots": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["slot", "local_time"],
+        "properties": {
+          "slot": {"type": "integer"},
+          "local_time": {"type": "string", "pattern": "^\\d{2}:\\d{2}$"}
+        }
+      }
+    },
+    "baseline_slots": {"type": "array", "items": {"type": "string", "pattern": "^\\d{2}:\\d{2}$"}},
+    "peak_windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hour_local": {"type": "integer", "minimum": 0, "maximum": 23},
+          "score": {"type": "number"},
+          "videos": {"type": "integer"}
+        }
+      }
+    },
+    "source": {"enum": ["baseline", "analytics"]},
+    "updated_at": {"type": ["string", "null"], "format": "date-time"},
+    "history": {"type": "array"}
+  }
+}

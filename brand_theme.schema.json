@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "brand_theme",
+  "type": "object",
+  "required": ["locked", "name", "hero", "palette", "captions", "audio"],
+  "properties": {
+    "locked": {"type": "boolean", "description": "true = Brand Agent will never overwrite this file"},
+    "name": {"type": "string"},
+    "grid": {"type": "boolean"},
+    "hero": {
+      "type": "object",
+      "required": ["name", "accessory", "stroke_width", "head_radius"],
+      "properties": {
+        "name": {"type": "string"},
+        "accessory": {"enum": ["scarf", "cap", "glow_eyes", "none"]},
+        "stroke_width": {"type": "integer", "minimum": 6, "maximum": 30},
+        "head_radius": {"type": "integer", "minimum": 40, "maximum": 100},
+        "glow": {"type": "boolean"}
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": ["background", "stroke", "accent"],
+      "properties": {
+        "background": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "grid": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "stroke": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "accent": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+      }
+    },
+    "captions": {
+      "type": "object",
+      "required": ["size", "text_color", "highlight_color", "max_words_per_line", "y_center", "safe_zone"],
+      "properties": {
+        "font": {"type": "string"},
+        "size": {"type": "integer", "minimum": 60},
+        "text_color": {"type": "string"},
+        "highlight_color": {"type": "string"},
+        "stroke_color": {"type": "string"},
+        "stroke_px": {"type": "integer"},
+        "max_words_per_line": {"type": "integer", "minimum": 1, "maximum": 5},
+        "y_center": {"type": "number", "minimum": 0.3, "maximum": 0.75},
+        "safe_zone": {
+          "type": "object",
+          "properties": {
+            "top": {"type": "number"}, "bottom": {"type": "number"},
+            "left": {"type": "number"}, "right": {"type": "number"}
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["intro_sfx", "voice"],
+      "properties": {
+        "intro_sfx": {"enum": ["whoosh", "pop", "vine_boom", "ding", "scribble"]},
+        "default_mood": {"type": "string"},
+        "voice": {
+          "type": "object",
+          "properties": {
+            "edge_voice": {"type": "string"},
+            "edge_rate": {"type": "string"},
+            "elevenlabs_voice_id": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}
