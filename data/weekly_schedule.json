@@ -44,7 +44,7 @@
       ],
       "seo_cluster": "habit comparison",
       "status": "failed",
-      "attempts": 1,
+      "attempts": 2,
       "video_id": null,
       "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
     },
