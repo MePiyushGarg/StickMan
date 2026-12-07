@@ -1,0 +1,8 @@
+google-api-python-client>=2.120
+google-auth>=2.28
+google-auth-oauthlib>=1.2
+requests>=2.31
+pillow>=10.2
+edge-tts>=6.1.12
+pytrends>=4.9
+tzdata
