@@ -44,7 +44,7 @@
       ],
       "seo_cluster": "habit comparison",
       "status": "failed",
-      "attempts": 2,
+      "attempts": 3,
       "video_id": null,
       "error": "RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404"
     },
@@ -65,9 +65,9 @@
         "financial levels"
       ],
       "seo_cluster": "luxury scale",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "ZplQrrq3yW4",
       "error": null
     },
     {
