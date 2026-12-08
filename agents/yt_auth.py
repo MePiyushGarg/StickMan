@@ -19,7 +19,8 @@ def creds():
         token_uri="https://oauth2.googleapis.com/token",
         client_id=os.environ["YOUTUBE_CLIENT_ID"],
         client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
-        scopes=SCOPES,
+        # no scopes here: a refresh uses whatever the token was granted. Asking for a scope the token
+        # does not have (e.g. youtube.force-ssl) makes Google reject the refresh with invalid_scope.
     )
 
 
