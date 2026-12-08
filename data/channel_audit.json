@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T12:55:51.631821Z",
+  "generated_at": "2026-12-08T05:02:25.882678Z",
   "channel": {
     "id": "UCSfjZckJdMPau_8VJQxBQvg",
     "title": "Stick Riot",
@@ -9,11 +9,43 @@
       "viewCount": "0",
       "subscriberCount": "0",
       "hiddenSubscriberCount": false,
-      "videoCount": "0"
+      "videoCount": "1"
     }
   },
-  "top_titles": [],
-  "recent_titles": [],
+  "top_titles": [
+    {
+      "title": "Intelligence vs Wisdom vs Knowledge in a Deadly Maze",
+      "views": 4
+    },
+    {
+      "title": "When your broke friend splits the restaurant bill",
+      "views": 3
+    },
+    {
+      "title": "What Happens When You Stop Scrolling For 7 Days?",
+      "views": 2
+    },
+    {
+      "title": "Why do introverts always do this at parties?",
+      "views": 1
+    },
+    {
+      "title": "$1 vs $1,000,000 Coffee Scale!",
+      "views": 1
+    },
+    {
+      "title": "When She Texts 'We Need To Talk...'",
+      "views": 0
+    }
+  ],
+  "recent_titles": [
+    "Intelligence vs Wisdom vs Knowledge in a Deadly Maze",
+    "When your broke friend splits the restaurant bill",
+    "What Happens When You Stop Scrolling For 7 Days?",
+    "Why do introverts always do this at parties?",
+    "$1 vs $1,000,000 Coffee Scale!",
+    "When She Texts 'We Need To Talk...'"
+  ],
   "last_90d": [
     0,
     0,
