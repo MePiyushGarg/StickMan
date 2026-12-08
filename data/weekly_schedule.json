@@ -87,9 +87,9 @@
         "relatable memes"
       ],
       "seo_cluster": "personality types",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "Wfg4LkDSvXc",
       "error": null
     },
     {
@@ -109,9 +109,9 @@
         "stickman challenge"
       ],
       "seo_cluster": "digital detox",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "PbETPk-K8Gk",
       "error": null
     },
     {
@@ -131,9 +131,9 @@
         "stickman skits"
       ],
       "seo_cluster": "friendship dynamics",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "U2TX6EznNbI",
       "error": null
     },
     {
