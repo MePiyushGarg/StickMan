@@ -20,6 +20,8 @@ cfg.setdefault("reply_style", "witty, warm, short, playful; the voice of the sti
 jsave(CONFIG / "channel_config.json", cfg)
 
 sched = jload(DATA / "weekly_schedule.json", {"items": []})
+_orig_sched = jload(DATA / "weekly_schedule.json", {"items": []})
+_orig_led = jload(DATA / "completed_topics.json", {"topics": []})
 kept = [i for i in sched.get("items", []) if i.get("status") == "scheduled"]
 led = jload(DATA / "completed_topics.json", {"topics": []})
 led["topics"] = [t for t in led["topics"] if t.get("status") != "planned"]
@@ -28,7 +30,13 @@ jsave(DATA / "weekly_schedule.json", {**sched, "items": []})
 
 os.environ["PLAN_START"] = (dt.datetime.now(local_tz()).date() + dt.timedelta(days=1)).isoformat()
 from agents import trend_scheduler  # noqa: E402
-trend_scheduler.main()
+try:
+    trend_scheduler.main()
+except Exception:
+    jsave(DATA / "weekly_schedule.json", _orig_sched)   # never leave the channel with an empty plan
+    jsave(DATA / "completed_topics.json", _orig_led)
+    print("Re-plan failed (AI busy or rate limited): original plan restored. Run the workflow again in a few minutes.")
+    raise
 
 new = jload(DATA / "weekly_schedule.json")
 taken = {i["publish_at"] for i in kept}

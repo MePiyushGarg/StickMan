@@ -20,6 +20,34 @@ DEFAULT_MODELS = {
     "openai": ["gpt-4o-mini", "gpt-4.1-mini"],
 }
 RETRY_STATUS = {404, 408, 429, 500, 502, 503, 504}
+_DISCOVERED = {}
+
+
+def _discover_gemini():
+    """Ask Google which models this key can really use (names get retired; each model has its own free quota)."""
+    if "gemini" in _DISCOVERED:
+        return _DISCOVERED["gemini"]
+    found = []
+    try:
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                         params={"key": os.environ["LLM_API_KEY"], "pageSize": 200}, timeout=30)
+        r.raise_for_status()
+        for m in r.json().get("models", []):
+            n = m["name"].split("/")[-1]
+            if ("generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n
+                    and not re.search(r"tts|image|live|audio|embed|thinking|exp|robotics|computer|native", n)):
+                found.append(n)
+    except Exception as e:  # discovery is best effort
+        print(f"[llm] model discovery skipped: {_scrub(str(e))[:120]}", flush=True)
+
+    def rank(n):  # stable full flash first, then newer, previews and lite last
+        return (("preview" in n) + 2 * ("lite" in n), -float((re.search(r"(\d+(?:\.\d+)?)", n) or [0, 0])[1] or 0))
+
+    found.sort(key=rank)
+    _DISCOVERED["gemini"] = found
+    if found:
+        print(f"[llm] usable Gemini models: {found[:8]}", flush=True)
+    return found
 
 
 def _scrub(s):
@@ -43,7 +71,8 @@ def _extract_json(text):
 
 def _models(provider):
     first = os.getenv("LLM_MODEL", "").strip()
-    out = ([first] if first else []) + DEFAULT_MODELS[provider]
+    extra = _discover_gemini() if provider == "gemini" else []
+    out = ([first] if first else []) + extra[:6] + DEFAULT_MODELS[provider]
     seen, uniq = set(), []
     for m in out:
         if m not in seen:
@@ -76,23 +105,32 @@ def _call(provider, model, system, prompt, temperature):
     return r.json()["choices"][0]["message"]["content"]
 
 
-def generate_json(system, prompt, temperature=0.8, retries=8):
+def generate_json(system, prompt, temperature=0.8, retries=12):
     provider = os.getenv("LLM_PROVIDER", "gemini").lower()
     models = _models(provider)
-    last = None
+    dead, last = set(), None
     for i in range(retries):
         model = models[i % len(models)]
         try:
             return _extract_json(_call(provider, model, system, prompt, temperature))
         except requests.HTTPError as e:
             code = e.response.status_code if e.response is not None else 0
-            last = f"{model}: HTTP {code}"  # never put str(e) here: it contains the URL with ?key=
+            body = _scrub(e.response.text[:400]) if e.response is not None else ""
+            last = f"{model}: HTTP {code} {re.sub(r'\\s+', ' ', body)[:140]}"
             if code not in RETRY_STATUS:  # bad key / bad request: retrying will not help
-                raise RuntimeError(f"LLM request rejected (HTTP {code}) by {model}: "
-                                   f"{_scrub(e.response.text[:300])}") from None
+                raise RuntimeError(f"LLM request rejected (HTTP {code}) by {model}: {body[:300]}") from None
+            if code == 404:  # retired / unavailable model: never try it again this run
+                dead.add(model)
+                models = [m for m in models if m not in dead] or models
+            wait = 6
+            if code == 429:  # rate limit: wait as long as Google asks, other models have separate quotas
+                m = re.search(r"retry in ([\d.]+)s|\"retryDelay\": ?\"(\d+)s", body)
+                wait = min(70, float(next(g for g in m.groups() if g)) + 2) if m else min(60, 15 + 10 * (i // 2))
+                if "limit: 0" in body or "PerDay" in body:
+                    wait = 3  # this model has no quota (today): move on to the next one quickly
         except Exception as e:  # network, bad JSON, empty candidates
             last = f"{model}: {_scrub(str(e))}"
-        wait = min(60, 5 * 2 ** (i // len(models)))
-        print(f"[llm] attempt {i + 1}/{retries} failed ({last[:160]}); retrying in {wait}s", flush=True)
+            wait = 6
+        print(f"[llm] attempt {i + 1}/{retries} failed ({last[:200]}); next in {int(wait)}s", flush=True)
         time.sleep(wait)
     raise RuntimeError(f"LLM call failed after {retries} tries: {last}")
