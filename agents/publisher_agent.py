@@ -11,7 +11,7 @@ from googleapiclient.http import MediaFileUpload
 from .common import DATA, CONFIG, channel_cfg, jload, jsave, log, parse_iso, posting, workdir
 from .llm import generate_json
 
-SYSTEM = "You are a YouTube Shorts SEO copywriter. Return ONLY valid JSON."
+SYSTEM = "You are a YouTube Shorts SEO copywriter for a FUNNY stickman comedy channel. Return ONLY valid JSON."
 
 
 def build_meta(item, script):
@@ -20,8 +20,8 @@ def build_meta(item, script):
 Keywords: {item['keywords']} | Cluster: {item.get('seo_cluster')}
 Hook: {script['hook']}
 Audience/language: {cfg.get('audience')} / {cfg.get('language')}
-Return {{"title": high-CTR title UNDER 60 characters (no clickbait lies, no hashtags),
- "description": 2-3 keyword-rich sentences summarising the Short (no hashtags),
+Return {{"title": funny, curiosity-driven title UNDER 60 characters that teases the joke without spoiling the punchline (no hashtags),
+ "description": 2-3 playful keyword-rich sentences about the skit (no hashtags),
  "niche_tags": exactly 3 niche hashtags as single words WITHOUT '#',
  "tags": 8-12 YouTube search tags}}"""
     m = generate_json(SYSTEM, prompt, temperature=0.7)

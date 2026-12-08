@@ -62,21 +62,21 @@ def run_agent(item):
     else:
         log(f"music: {music.name}")
 
-    events = [(0.05, th["audio"]["intro_sfx"])]
+    events = [(0.05, th["audio"]["intro_sfx"], -9)]
     for s, t in zip(sc["scenes"], tm["scenes"]):
         if t["start"] < 0.2:
             continue
-        events.append((t["start"], s.get("sfx") or "whoosh"))
+        events.append((t["start"], s.get("sfx") or "whoosh", -9 if s.get("sfx") else -18))
 
     inputs = ["-i", str(wd / "voice.wav"), "-stream_loop", "-1", "-i", str(music)]
     chains = [f"[0:a]apad=whole_dur={D},asplit=2[vo][sc]",
               f"[1:a]atrim=0:{D},asetpts=PTS-STARTPTS,volume=-16dB,afade=t=in:d=0.5,afade=t=out:st={D - 1.2}:d=1.2[m]",
               "[m][sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=450[md]"]
     labels = ["[vo]", "[md]"]
-    for i, (t, name) in enumerate(events):
+    for i, (t, name, vol) in enumerate(events):
         inputs += ["-i", str(ensure_sfx(name))]
         ms = int(t * 1000)
-        chains.append(f"[{i + 2}:a]adelay={ms}|{ms},volume=-9dB[s{i}]")
+        chains.append(f"[{i + 2}:a]adelay={ms}|{ms},volume={vol}dB[s{i}]")
         labels.append(f"[s{i}]")
     chains.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,"
                   f"loudnorm=I=-14:TP=-1.5:LRA=11[out]")

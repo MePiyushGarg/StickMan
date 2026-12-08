@@ -12,7 +12,7 @@ from .common import (CONFIG, DATA, channel_cfg, iso_z, jload, jsave, local_tz, l
                      slugify)
 from .llm import generate_json
 
-EMOTIONS = ["curiosity", "shock", "humor", "relatability"]
+EMOTIONS = ["humor", "relatability", "shock", "curiosity"]
 
 
 # ---------- trend sources (each is best-effort) ----------
@@ -78,7 +78,7 @@ def is_dup(topic, known):
 
 
 # ---------- planning ----------
-SYSTEM = ("You are a viral YouTube Shorts content strategist for faceless stickman channels. "
+SYSTEM = ("You are a head writer for a viral FUNNY stickman comedy Shorts channel. "
           "Return ONLY valid JSON.")
 
 
@@ -93,11 +93,13 @@ Reddit hot: {trends['reddit']}
 
 Already used or planned topics - NEVER repeat or closely paraphrase: {avoid[-200:]}
 
-Create {n} NEW Short ideas that suit a 35-50 second animated stickman narration.
-Mix formats: curiosity gaps, 'X vs Y' comparisons, money/psychology stories, relatable 3 AM skits.
-Spread emotions evenly across: {EMOTIONS}.
-Each idea: {{"topic": short unique title, "angle": one-sentence trend angle/premise,
- "emotion": one of {EMOTIONS}, "keywords": 4-6 SEO keywords, "seo_cluster": 2-3 word cluster name}}
+Create {n} NEW FUNNY skit ideas for a 35-50 second animated stickman comedy Short (NOT facts, NOT explainers).
+Each idea is a comedic SCENARIO with a premise and a built-in punchline: relatable everyday situations, awkward
+conversations (up to 3 characters: the hero plus e.g. a friend, boss, mom), 3 AM overthinking, tech/money/dating/work
+absurdity, 'expectation vs reality'. Use trending topics only as a comedic hook when they fit.
+Spread emotions: mostly humor and relatability, some shock, a little curiosity: {EMOTIONS}.
+Each idea: {{"topic": short funny skit title, "angle": one-sentence premise INCLUDING the joke/twist,
+ "emotion": one of {EMOTIONS}, "keywords": 4-6 SEO keywords (e.g. funny, relatable, comedy), "seo_cluster": 2-3 word cluster}}
 Output: {{"items": [...]}}"""
     return generate_json(SYSTEM, prompt, temperature=0.9).get("items", [])
 

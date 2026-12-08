@@ -15,6 +15,7 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
+    "https://www.googleapis.com/auth/youtube.force-ssl",   # comment replies
 ]
 
 path = sys.argv[1] if len(sys.argv) > 1 else "client_secret.json"

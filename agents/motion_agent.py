@@ -1,10 +1,14 @@
 """Agent 3 - Motion Graphics & Stickman Animation Agent (Pillow renderer -> FFmpeg pipe).
 
-Input : script.json, timing.json, config/brand_theme.json
+Input : script.json (cast + scenes), timing.json, config/brand_theme.json
 Output: work/<id>/visual.mp4  (1080x1920, 30 fps, silent, kinetic captions baked in)
 
-Camera zoom / pan / impact shake are applied per frame in the renderer so they are frame-exact;
-the composer adds an FFmpeg vignette pass on top.
+Layout (Shorts-safe, top to bottom):
+  title / overlay text ........ ~14 % of the height, ABOVE the characters' heads
+  characters .................. feet stand on one ground line (y = GROUND_Y)
+  name tags (2+ characters) ... just under the feet
+  kinetic subtitles ........... CAPTION_Y, BELOW the feet, above the Shorts bottom UI
+Up to 3 characters per scene; the one who is speaking bounces and moves its mouth.
 """
 import functools
 import math
@@ -15,10 +19,17 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .common import ASSETS, DATA, ROOT, jload, log, theme, workdir
+from .common import DATA, ROOT, jload, log, theme, workdir
 
 W, H, FPS = 1080, 1920, 30
-HERO_CX, HERO_HIP_Y, BASE_SCALE = 540, 1030, 1.25
+GROUND_Y = 1110
+TITLE_Y = 0.14
+CAPTION_Y = 0.68
+CX = 500                                   # horizontal centre of the stage (keeps clear of right-side Shorts buttons)
+BASE_SCALE = {1: 0.92, 2: 0.78, 3: 0.60}
+SLOTS_X = {1: [500], 2: [300, 700], 3: [195, 490, 785]}
+ZOOM_RANGE = {1: 0.18, 2: 0.12, 3: 0.06}   # max extra zoom per character count
+SUPPORT_COLORS = ["#4DD0E1", "#FF6B9A"]    # supporting characters (hero uses the brand accent)
 
 
 # ---------- small utils ----------
@@ -45,7 +56,7 @@ FONT_FALLBACKS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
                   "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf"]
 
 
-@functools.lru_cache(maxsize=64)
+@functools.lru_cache(maxsize=96)
 def font(size, path=None):
     cands = ([str(ROOT / path)] if path else []) + FONT_FALLBACKS
     for c in cands:
@@ -54,7 +65,7 @@ def font(size, path=None):
     return ImageFont.load_default()
 
 
-# ---------- poses (units: hip = origin, y down) ----------
+# ---------- poses (units: hip = origin, y down; feet stand at y = 260) ----------
 BASE = dict(neck=(0, -210), head=(0, -290), hip=(0, 0),
             elbow_l=(-70, -130), hand_l=(-90, -50), elbow_r=(70, -130), hand_r=(90, -50),
             knee_l=(-35, 130), foot_l=(-45, 260), knee_r=(35, 130), foot_r=(45, 260))
@@ -70,7 +81,6 @@ _run_a = P(knee_l=(75, 85), foot_l=(15, 215), knee_r=(-55, 135), foot_r=(-120, 2
            elbow_l=(70, -140), hand_l=(120, -85), elbow_r=(-70, -140), hand_r=(-120, -85))
 _swap = {"l": "r", "r": "l"}
 _run_b = {(k[:-1] + _swap[k[-1]] if k[-1] in "lr" else k): v for k, v in _run_a.items()}
-
 _up = dict(head=(0, -300), elbow_l=(-110, -230), hand_l=(-135, -345),
            elbow_r=(110, -230), hand_r=(135, -345))
 POSES = {
@@ -104,17 +114,18 @@ def blend(a, b, k):
 
 
 # ---------- camera ----------
-def camera(kind, tl, dur, rng):
+def camera(kind, tl, dur, rng, n):
     p = tl / max(dur, 0.01)
+    zr = ZOOM_RANGE[n]
     if kind == "zoom_in":
-        return 1.0 + 0.28 * ease(p), 0, 0
+        return 1.0 + zr * ease(p), 0, 0
     if kind == "zoom_out":
-        return 1.28 - 0.28 * ease(p), 0, 0
+        return 1.0 + zr * (1 - ease(p)), 0, 0
     if kind == "shake":
-        amp = 30 * max(0.0, 1 - tl / 0.4)
-        return 1.12, rng.uniform(-amp, amp), rng.uniform(-amp, amp)
+        amp = 28 * max(0.0, 1 - tl / 0.4)
+        return 1.0 + zr * 0.45, rng.uniform(-amp, amp), rng.uniform(-amp, amp)
     if kind == "pan":
-        return 1.08, -70 + 140 * ease(p), 0
+        return 1.0 + zr * 0.4, -60 + 120 * ease(p), 0
     return 1.0, 0, 0
 
 
@@ -126,20 +137,27 @@ def tline(d, a, b, w, col):
         d.ellipse([x - r, y - r, x + r, y + r], fill=col)
 
 
-def draw_face(d, c, r, emo, col, accent, w, glow_eyes):
+def draw_face(d, c, r, emo, col, ac, w, glow_eyes, talk, t):
     cx, cy = c
-    ec = accent if glow_eyes else col
+    ec = ac if glow_eyes else col
     ex, ey, er = 0.36 * r, -0.10 * r, max(3, 0.10 * r)
     lw = max(3, w // 2)
     if glow_eyes:
-        for k in (2.6, 1.8):
-            hc = mix(accent, hexc("#000000"), 0.7)
+        halo = mix(hexc("#000000"), ac, 0.3)
+        for kk in (2.6, 1.8):
             for sx in (-1, 1):
-                d.ellipse([cx + sx * ex - er * k, cy + ey - er * k, cx + sx * ex + er * k, cy + ey + er * k], fill=hc)
+                d.ellipse([cx + sx * ex - er * kk, cy + ey - er * kk, cx + sx * ex + er * kk, cy + ey + er * kk], fill=halo)
 
-    def eyes_dots():
+    def dots():
         for sx in (-1, 1):
             d.ellipse([cx + sx * ex - er, cy + ey - er, cx + sx * ex + er, cy + ey + er], fill=ec)
+
+    def talk_mouth():
+        h = (0.12 + 0.28 * abs(math.sin(t * 13))) * r
+        d.ellipse([cx - 0.2 * r, cy + 0.32 * r, cx + 0.2 * r, cy + 0.32 * r + h * 1.4], outline=col, width=lw)
+
+    def brow(x0, y0, x1, y1):
+        d.line([(cx + x0 * r, cy + y0 * r), (cx + x1 * r, cy + y1 * r)], fill=col, width=lw)
 
     if emo == "shock":
         for sx in (-1, 1):
@@ -147,38 +165,75 @@ def draw_face(d, c, r, emo, col, accent, w, glow_eyes):
             d.ellipse([cx + sx * ex - R, cy + ey - R, cx + sx * ex + R, cy + ey + R], outline=ec, width=lw)
             d.ellipse([cx + sx * ex - er * .6, cy + ey - er * .6, cx + sx * ex + er * .6, cy + ey + er * .6], fill=ec)
         d.ellipse([cx - 0.14 * r, cy + 0.28 * r, cx + 0.14 * r, cy + 0.66 * r], outline=col, width=lw)
-    elif emo == "happy":
-        eyes_dots()
-        d.arc([cx - 0.38 * r, cy + 0.10 * r, cx + 0.38 * r, cy + 0.58 * r], 15, 165, fill=col, width=lw)
+        return
+    dots()
+    if emo == "happy":
+        if talk:
+            talk_mouth()
+        else:
+            d.arc([cx - 0.38 * r, cy + 0.10 * r, cx + 0.38 * r, cy + 0.58 * r], 15, 165, fill=col, width=lw)
     elif emo == "sad":
-        eyes_dots()
-        d.arc([cx - 0.3 * r, cy + 0.42 * r, cx + 0.3 * r, cy + 0.80 * r], 195, 345, fill=col, width=lw)
-        d.line([(cx - 0.6 * r, cy - 0.3 * r), (cx - 0.2 * r, cy - 0.45 * r)], fill=col, width=lw)
-        d.line([(cx + 0.6 * r, cy - 0.3 * r), (cx + 0.2 * r, cy - 0.45 * r)], fill=col, width=lw)
+        brow(-0.6, -0.3, -0.2, -0.45)
+        brow(0.6, -0.3, 0.2, -0.45)
+        if talk:
+            talk_mouth()
+        else:
+            d.arc([cx - 0.3 * r, cy + 0.42 * r, cx + 0.3 * r, cy + 0.80 * r], 195, 345, fill=col, width=lw)
     elif emo == "angry":
-        eyes_dots()
-        d.line([(cx - 0.6 * r, cy - 0.45 * r), (cx - 0.15 * r, cy - 0.22 * r)], fill=col, width=lw)
-        d.line([(cx + 0.6 * r, cy - 0.45 * r), (cx + 0.15 * r, cy - 0.22 * r)], fill=col, width=lw)
-        d.line([(cx - 0.3 * r, cy + 0.5 * r), (cx + 0.3 * r, cy + 0.5 * r)], fill=col, width=lw)
+        brow(-0.6, -0.45, -0.15, -0.22)
+        brow(0.6, -0.45, 0.15, -0.22)
+        if talk:
+            talk_mouth()
+        else:
+            brow(-0.3, 0.5, 0.3, 0.5)
     elif emo == "think":
-        eyes_dots()
-        d.line([(cx + 0.15 * r, cy - 0.5 * r), (cx + 0.6 * r, cy - 0.38 * r)], fill=col, width=lw)
-        d.line([(cx - 0.2 * r, cy + 0.5 * r), (cx + 0.25 * r, cy + 0.42 * r)], fill=col, width=lw)
+        brow(0.15, -0.5, 0.6, -0.38)
+        if talk:
+            talk_mouth()
+        else:
+            brow(-0.2, 0.5, 0.25, 0.42)
     else:
-        eyes_dots()
-        d.line([(cx - 0.3 * r, cy + 0.45 * r), (cx + 0.3 * r, cy + 0.45 * r)], fill=col, width=lw)
+        if talk:
+            talk_mouth()
+        else:
+            brow(-0.3, 0.45, 0.3, 0.45)
 
 
-def draw_hero(d, pose, cam, col, glow_col, th, emo, t):
-    z, dx, dy = cam
-    k = BASE_SCALE * z
-    bob = math.sin(t * math.tau * 1.2) * 6 * k
-    hero = th["hero"]
-    pal = th["palette"]
-    accent, bg = hexc(pal["accent"]), hexc(pal["background"])
+def draw_accessory(d, acc, T, pose, hc, r, w, ac, bg, t, k):
+    n = T(pose["neck"])
+    if acc == "scarf":
+        sway = math.sin(t * 5) * 10 * k
+        tline(d, (n[0] - 52 * k, n[1] + 8 * k), (n[0] + 52 * k, n[1] + 8 * k), int(w * 1.1), ac)
+        tline(d, (n[0] + 34 * k, n[1] + 12 * k), (n[0] + 56 * k + sway, n[1] + 95 * k), int(w * .8), ac)
+        tline(d, (n[0] + 56 * k + sway, n[1] + 95 * k), (n[0] + 38 * k + sway * 1.4, n[1] + 150 * k), int(w * .8), ac)
+    elif acc == "cap":
+        d.pieslice([hc[0] - r, hc[1] - r, hc[0] + r, hc[1] + r], 180, 360, fill=ac)
+        tline(d, (hc[0] - r * .1, hc[1] - r * .02), (hc[0] + r * 1.35, hc[1] - r * .02), max(5, int(w * .7)), ac)
+    elif acc == "glasses":
+        lw = max(3, w // 2)
+        for sx in (-1, 1):
+            x, y, rr = hc[0] + sx * 0.36 * r, hc[1] - 0.10 * r, 0.24 * r
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=ac, width=lw)
+        d.line([(hc[0] - 0.12 * r, hc[1] - 0.10 * r), (hc[0] + 0.12 * r, hc[1] - 0.10 * r)], fill=ac, width=lw)
+    elif acc == "tie":
+        d.polygon([(n[0] - 14 * k, n[1] + 8 * k), (n[0] + 14 * k, n[1] + 8 * k), (n[0] + 22 * k, n[1] + 95 * k),
+                   (n[0], n[1] + 118 * k), (n[0] - 22 * k, n[1] + 95 * k)], fill=ac)
+    elif acc == "hair":
+        for i in (-1, 0, 1):
+            tline(d, (hc[0] + i * 0.3 * r, hc[1] - r), (hc[0] + i * 0.5 * r, hc[1] - 1.45 * r), max(4, int(w * .55)), ac)
+    elif acc == "tophat":
+        by = hc[1] - 0.85 * r
+        d.rectangle([hc[0] - 0.62 * r, by - 1.0 * r, hc[0] + 0.62 * r, by], fill=ac)
+        tline(d, (hc[0] - 1.1 * r, by), (hc[0] + 1.1 * r, by), max(5, int(w * .7)), ac)
+
+
+def draw_char(d, pose, cx, gy, k, col, glow_col, th, emo, t, acc, ac, talk):
+    hero, pal = th["hero"], th["palette"]
+    bg = hexc(pal["background"])
+    bob = math.sin(t * math.tau * (3.2 if talk else 1.2)) * (14 if talk else 6) * k
 
     def T(p):
-        return (HERO_CX + dx + p[0] * k, HERO_HIP_Y + dy + bob + p[1] * k)
+        return (cx + p[0] * k, gy - 260 * k + bob + p[1] * k)
 
     w = max(5, int(hero["stroke_width"] * k))
     r = hero["head_radius"] * k
@@ -196,48 +251,39 @@ def draw_hero(d, pose, cam, col, glow_col, th, emo, t):
         tline(d, a, b, w, col)
     d.ellipse([hc[0] - r - w / 2, hc[1] - r - w / 2, hc[0] + r + w / 2, hc[1] + r + w / 2], fill=col)
     d.ellipse([hc[0] - r + w / 2, hc[1] - r + w / 2, hc[0] + r - w / 2, hc[1] + r - w / 2], fill=bg)
-    acc = hero["accessory"]
-    draw_face(d, hc, r, emo, col, accent, w, acc == "glow_eyes")
-    if acc == "scarf":
-        n = T(pose["neck"])
-        sway = math.sin(t * 5) * 10 * k
-        tline(d, (n[0] - 52 * k, n[1] + 8 * k), (n[0] + 52 * k, n[1] + 8 * k), int(w * 1.1), accent)
-        tline(d, (n[0] + 34 * k, n[1] + 12 * k), (n[0] + 56 * k + sway, n[1] + 95 * k), int(w * .8), accent)
-        tline(d, (n[0] + 56 * k + sway, n[1] + 95 * k), (n[0] + 38 * k + sway * 1.4, n[1] + 150 * k), int(w * .8), accent)
-    elif acc == "cap":
-        d.pieslice([hc[0] - r, hc[1] - r, hc[0] + r, hc[1] + r], 180, 360, fill=accent)
-        tline(d, (hc[0] - r * .1, hc[1] - r * .02), (hc[0] + r * 1.35, hc[1] - r * .02), max(5, int(w * .7)), accent)
-    return T
+    draw_face(d, hc, r, emo, col, ac, w, acc == "glow_eyes", talk, t)
+    draw_accessory(d, acc, T, pose, hc, r, w, ac, bg, t, k)
+    return T, hc, r
 
 
-def draw_prop(d, kind, anchor, k, t, tl, col, accent, bg):
-    s = ease(tl / 0.2) * k
+def draw_prop(d, kind, anchor, k, t, tl, col, ac, bg):
+    s = ease(tl / 0.2) * k * 1.1
     if s <= 0.05:
         return
     x, y = anchor
     lw = max(4, int(7 * s))
     if kind == "money":
         d.rounded_rectangle([x - 70 * s, y - 40 * s, x + 70 * s, y + 40 * s], 8, fill=bg, outline=col, width=lw)
-        d.text((x, y), "$", font=font(int(70 * s)), fill=accent, anchor="mm")
+        d.text((x, y), "$", font=font(max(12, int(70 * s))), fill=ac, anchor="mm")
     elif kind == "phone":
         d.rounded_rectangle([x - 34 * s, y - 62 * s, x + 34 * s, y + 62 * s], 12, fill=bg, outline=col, width=lw)
-        d.rectangle([x - 24 * s, y - 46 * s, x + 24 * s, y + 38 * s], fill=mix(bg, accent, .35))
+        d.rectangle([x - 24 * s, y - 46 * s, x + 24 * s, y + 38 * s], fill=mix(bg, ac, .35))
     elif kind == "clock":
         d.ellipse([x - 60 * s, y - 60 * s, x + 60 * s, y + 60 * s], fill=bg, outline=col, width=lw)
         a = t * 3
-        d.line([(x, y), (x + 45 * s * math.sin(a), y - 45 * s * math.cos(a))], fill=accent, width=lw)
+        d.line([(x, y), (x + 45 * s * math.sin(a), y - 45 * s * math.cos(a))], fill=ac, width=lw)
         d.line([(x, y), (x + 28 * s * math.sin(a / 12), y - 28 * s * math.cos(a / 12))], fill=col, width=lw)
     elif kind in ("question", "exclaim"):
-        d.text((x, y + math.sin(t * 6) * 8 * s), "?" if kind == "question" else "!", font=font(int(170 * s)),
-               fill=accent, anchor="mm", stroke_width=int(6 * s), stroke_fill=bg)
+        d.text((x, y + math.sin(t * 6) * 8 * s), "?" if kind == "question" else "!", font=font(max(12, int(170 * s))),
+               fill=ac, anchor="mm", stroke_width=max(2, int(6 * s)), stroke_fill=bg)
     elif kind == "bulb":
-        d.ellipse([x - 48 * s, y - 60 * s, x + 48 * s, y + 36 * s], fill=mix(bg, accent, .5), outline=accent, width=lw)
+        d.ellipse([x - 48 * s, y - 60 * s, x + 48 * s, y + 36 * s], fill=mix(bg, ac, .5), outline=ac, width=lw)
         d.rectangle([x - 22 * s, y + 36 * s, x + 22 * s, y + 66 * s], outline=col, width=lw)
     elif kind == "heart":
-        d.text((x, y), "♥", font=font(int(160 * s)), fill=accent, anchor="mm")
+        d.text((x, y), "♥", font=font(max(12, int(160 * s))), fill=ac, anchor="mm")
     elif kind in ("chart_up", "chart_down"):
         pts = [(-80, 50), (-30, 10), (10, 30), (70, -50)] if kind == "chart_up" else [(-80, -50), (-30, -10), (10, -30), (70, 50)]
-        d.line([(x + a * s, y + b * s) for a, b in pts], fill=accent if kind == "chart_up" else col, width=lw + 3, joint="curve")
+        d.line([(x + a * s, y + b * s) for a, b in pts], fill=ac if kind == "chart_up" else col, width=lw + 3, joint="curve")
         d.line([(x - 90 * s, y + 70 * s), (x + 90 * s, y + 70 * s)], fill=col, width=lw)
 
 
@@ -257,6 +303,9 @@ def wrap(text, f, maxw):
 def make_chunks(words, n):
     chunks, cur = [], []
     for w in words:
+        if cur and w.get("sc") != cur[-1].get("sc"):     # never mix two speakers in one caption line
+            chunks.append(cur)
+            cur = []
         cur.append(w)
         if len(cur) >= n or w["w"].rstrip().endswith((".", "?", "!", ",")):
             chunks.append(cur)
@@ -272,23 +321,24 @@ def draw_caption(d, chunks, t, th):
     for c in chunks:
         if c[0]["s"] <= t + 0.02:
             chunk = c
-    if chunk is None or t > chunk[-1]["e"] + 0.6:
+    if chunk is None or t > chunk[-1]["e"] + 0.5:
         return
-    sz = cap["size"]
-    sz_zone = cap["safe_zone"]
-    left, right = sz_zone["left"] * W, (1 - sz_zone["right"]) * W
+    zone = cap["safe_zone"]
+    left, right = zone["left"] * W, (1 - zone["right"]) * W
     avail = right - left
+    sz = cap["size"]
     f = font(sz, cap.get("font"))
     texts = [w["w"].upper() for w in chunk]
-    space = f.getlength(" ")
-    total = sum(f.getlength(x) for x in texts) + space * (len(texts) - 1)
-    while total > avail and sz > 40:
+
+    def width(f_):
+        return sum(f_.getlength(x) for x in texts) + f_.getlength(" ") * (len(texts) - 1)
+
+    while width(f) > avail and sz > 40:
         sz -= 4
         f = font(sz, cap.get("font"))
-        space = f.getlength(" ")
-        total = sum(f.getlength(x) for x in texts) + space * (len(texts) - 1)
-    x = (left + right) / 2 - total / 2
-    y = cap["y_center"] * H
+    space = f.getlength(" ")
+    x = (left + right) / 2 - width(f) / 2
+    y = CAPTION_Y * H
     cur_idx = max(i for i, w in enumerate(chunk) if w["s"] <= t + 0.02)
     for i, tx in enumerate(texts):
         colr = hexc(cap["highlight_color"] if i == cur_idx else cap["text_color"])
@@ -297,39 +347,62 @@ def draw_caption(d, chunks, t, th):
         x += f.getlength(tx) + space
 
 
-def draw_overlay(d, text, tl, th, bg):
+def draw_title(d, text, tl, th, ac, bg):
     if not text:
         return
-    s = 0.75 + 0.25 * ease(tl / 0.18)
-    f = font(int(104 * s), th["captions"].get("font"))
-    sz = th["captions"]["safe_zone"]
-    maxw = (1 - sz["left"] - sz["right"]) * W
-    lines = wrap(text.upper(), f, maxw)
-    y = H * 0.20
+    s = 0.78 + 0.22 * ease(tl / 0.18)
+    f = font(int(92 * s), th["captions"].get("font"))
+    zone = th["captions"]["safe_zone"]
+    lines = wrap(text.upper(), f, (1 - zone["left"] - zone["right"]) * W)[:2]
+    cx = (zone["left"] * W + (1 - zone["right"]) * W) / 2
+    y = TITLE_Y * H
     for ln in lines:
-        d.text(((sz["left"] * W + (1 - sz["right"]) * W) / 2, y), ln, font=f, fill=hexc(th["palette"]["accent"]),
-               anchor="mm", stroke_width=8, stroke_fill=bg)
-        y += 116
+        d.text((cx, y), ln, font=f, fill=ac, anchor="mm", stroke_width=8, stroke_fill=bg)
+        y += 100
 
 
 def draw_bg(d, th, z, dx, scroll):
     pal = th["palette"]
     d.rectangle([0, 0, W, H], fill=hexc(pal["background"]))
-    if not th.get("grid", True):
-        return
     gc = hexc(pal.get("grid") or "#1F242C")
-    gz = 1 + (z - 1) * 0.5
-    sp = 90 * gz
-    ox = (scroll - dx * 0.5) % sp
-    x = -sp + ox
-    while x < W + sp:
-        d.line([(x, 0), (x, H)], fill=gc, width=2)
-        x += sp
-    y = (HERO_HIP_Y + 260 * BASE_SCALE * gz) % sp
-    yy = y - sp * 30
-    while yy < H + sp:
-        d.line([(0, yy), (W, yy)], fill=gc, width=2)
-        yy += sp
+    if th.get("grid", True):
+        gz = 1 + (z - 1) * 0.5
+        sp = 90 * gz
+        x = -sp + ((scroll - dx * 0.5) % sp)
+        while x < W + sp:
+            d.line([(x, 0), (x, H)], fill=gc, width=2)
+            x += sp
+        yy = (GROUND_Y % sp) - sp * 30
+        while yy < H + sp:
+            d.line([(0, yy), (W, yy)], fill=gc, width=2)
+            yy += sp
+    d.line([(0, GROUND_Y + 8), (W, GROUND_Y + 8)], fill=mix(hexc(pal["background"]), hexc(pal["stroke"]), 0.35), width=4)
+
+
+# ---------- cast / scene preparation ----------
+def prep_cast(sc, th):
+    cast = sc.get("cast") or [{"id": "hero", "name": "", "accessory": th["hero"]["accessory"]}]
+    out = {}
+    for i, c in enumerate(cast[:3]):
+        cid = "hero" if i == 0 else c["id"]
+        out[cid] = {
+            "name": c.get("name", ""),
+            "acc": th["hero"]["accessory"] if i == 0 else c.get("accessory", "none"),
+            "color": hexc(th["palette"]["accent"]) if i == 0 else hexc(SUPPORT_COLORS[(i - 1) % 2]),
+            "order": i,
+        }
+    return out
+
+
+def scene_chars(s, cast):
+    chars = s.get("chars")
+    if not chars:  # old single-character script format
+        chars = [{"id": "hero", "pose": s.get("pose", "idle"), "emotion": s.get("emotion", "neutral"),
+                  "prop": s.get("prop")}]
+    chars = [c for c in chars if c.get("id") in cast][:3]
+    if not chars:
+        chars = [{"id": "hero", "pose": "idle", "emotion": "neutral", "prop": None}]
+    return sorted(chars, key=lambda c: cast[c["id"]]["order"])
 
 
 # ---------- main ----------
@@ -337,9 +410,13 @@ def run(item):
     wd = workdir(item["id"])
     sc, tm, th = jload(wd / "script.json"), jload(wd / "timing.json"), theme()
     pal = th["palette"]
-    bg, stroke, accent = hexc(pal["background"]), hexc(pal["stroke"]), hexc(pal["accent"])
-    glow = mix(bg, accent, 0.28)
-    scenes = [{**s, **t} for s, t in zip(sc["scenes"], tm["scenes"])]
+    bg, stroke = hexc(pal["background"]), hexc(pal["stroke"])
+    cast = prep_cast(sc, th)
+    scenes = []
+    for s, t in zip(sc["scenes"], tm["scenes"]):
+        s = {**s, **t}
+        s["chars"] = scene_chars(s, cast)
+        scenes.append(s)
     chunks = make_chunks(tm["words"], th["captions"]["max_words_per_line"])
     total = int(math.ceil(tm["video_duration"] * FPS))
     out = wd / "visual.mp4"
@@ -355,30 +432,46 @@ def run(item):
             while si < len(scenes) - 1 and t >= scenes[si + 1]["start"]:
                 si += 1
             s = scenes[si]
+            prev = scenes[si - 1] if si > 0 else None
+            prev_by_id = {c["id"]: c for c in prev["chars"]} if prev else {}
             tl, dur = t - s["start"], s["end"] - s["start"]
-            rng = random.Random(fr)
-            cam = camera(s["camera"], tl, dur, rng)
-            if s["pose"] == "run":
+            n = len(s["chars"])
+            z, dx, dy = camera(s["camera"], tl, dur, random.Random(fr), n)
+            if any(c["pose"] == "run" for c in s["chars"]):
                 scroll += 420 / FPS
-            cur = pose_at(s["pose"], t)
-            if si > 0:
-                prev = pose_at(scenes[si - 1]["pose"], s["start"])
-                cur = blend(prev, cur, ease(tl / 0.22))
-            emo = s["emotion"]
-            col = accent if emo in ("shock", "angry") and tl < 0.9 else stroke
+            speaking = tl < s.get("speech", dur) and s.get("speaker") in cast
             img = Image.new("RGB", (W, H))
             d = ImageDraw.Draw(img)
-            draw_bg(d, th, cam[0], cam[1], scroll)
-            T = draw_hero(d, cur, cam, col, glow, th, emo, t)
-            if s.get("prop"):
-                k = BASE_SCALE * cam[0]
-                if s["prop"] in ("question", "exclaim", "bulb", "heart"):
-                    anchor = (T(cur["head"])[0] + 150 * k, T(cur["head"])[1] - 140 * k)
-                else:
-                    ax, ay = T(cur["hand_r"])
-                    anchor = (ax, ay - 70 * k)
-                draw_prop(d, s["prop"], anchor, k, t, tl, stroke, accent, bg)
-            draw_overlay(d, s.get("overlay_text"), tl, th, bg)
+            draw_bg(d, th, z, dx, scroll)
+            gy = GROUND_Y + dy
+            for i, ch in enumerate(s["chars"]):
+                info = cast[ch["id"]]
+                ac = info["color"]
+                glow = mix(bg, ac, 0.28)
+                cx = CX + (SLOTS_X[n][i] - CX) * z + dx
+                k = BASE_SCALE[n] * z
+                pose = pose_at(ch["pose"], t)
+                pc = prev_by_id.get(ch["id"])
+                if pc is not None:
+                    pose = blend(pose_at(pc["pose"], s["start"]), pose, ease(tl / 0.22))
+                elif prev is not None:
+                    k *= 0.6 + 0.4 * ease(tl / 0.25)  # new character pops in
+                emo = ch.get("emotion", "neutral")
+                col = ac if emo in ("shock", "angry") and tl < 0.9 else stroke
+                talk = speaking and s["speaker"] == ch["id"]
+                T, hc, r = draw_char(d, pose, cx, gy, k, col, glow, th, emo, t, info["acc"], ac, talk)
+                if ch.get("prop"):
+                    if ch["prop"] in ("question", "exclaim", "bulb", "heart"):
+                        anchor = (hc[0] + 1.9 * r, hc[1] - 0.5 * r)   # beside the head, never over the title
+                    else:
+                        ax, ay = T(pose["hand_r"])
+                        anchor = (ax, ay - 70 * k)
+                    draw_prop(d, ch["prop"], anchor, k, t, tl, stroke, ac, bg)
+                if n > 1 and info["name"]:
+                    d.text((cx, gy + 52), info["name"], font=font(40, th["captions"].get("font")),
+                           fill=ac if talk else mix(bg, stroke, 0.6), anchor="mm")
+            title_col = hexc(pal["accent"])
+            draw_title(d, s.get("overlay_text"), tl, th, title_col, bg)
             draw_caption(d, chunks, t, th)
             ff.stdin.write(img.tobytes())
             if fr and fr % 300 == 0:
@@ -388,7 +481,7 @@ def run(item):
             raise RuntimeError("ffmpeg encode failed, see ffmpeg_visual.log")
     except BrokenPipeError:
         raise RuntimeError("ffmpeg pipe closed early:\n" + Path(wd / "ffmpeg_visual.log").read_text()[-1200:])
-    log(f"motion: rendered {out.name} ({total} frames)")
+    log(f"motion: rendered {out.name} ({total} frames, cast={len(cast)})")
 
 
 if __name__ == "__main__":

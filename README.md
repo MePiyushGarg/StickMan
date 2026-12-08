@@ -106,3 +106,17 @@ Failure -> retry 1 re-renders visuals/audio, retry 2 rewrites hook and script, t
 - Add `assets/fonts/Anton-Regular.ttf` (free, Google Fonts) for the bold caption look; otherwise DejaVu Sans Bold is used.
 - Videos are pure stickman animation, not realistic altered media, but check YouTube's current AI-content disclosure rules for your channel.
 - Respect YouTube's policies on repetitive/mass-produced content: vary hooks, keep scripts genuinely distinct, and review the first week's uploads manually.
+
+## 7. Funny multi-character mode (current)
+
+- Scripts are comedy skits with 1-3 characters. The hero (your scarf stickman) always appears; extra characters (boss, mom, friend...) get their own accessory, colour, name tag and a **different voice**.
+- Layout: a short title sits **above** the characters' heads, everyone stands on one ground line, subtitles sit **below the feet**.
+- Edit the comedy style in `config/channel_config.json` (`niche`, `reply_style`).
+
+## 8. Auto comment replies
+
+The agent replies to new top-level comments on your last 14 days of Shorts (max 20 per run, every 4 hours). It skips spam, links, hate and anything it is unsure about, never replies twice to a thread, and never replies to your own comments.
+It needs the extra scope `https://www.googleapis.com/auth/youtube.force-ssl`:
+1. Add that scope on the OAuth consent screen (Data access / Scopes).
+2. Re-create `YOUTUBE_REFRESH_TOKEN` with all four scopes (OAuth Playground: paste all four in "Input your own scopes").
+3. Update the GitHub secret. Test with *Comment replies -> Run workflow -> dry_run = true* first.

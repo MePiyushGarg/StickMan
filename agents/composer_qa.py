@@ -11,6 +11,8 @@ import sys
 
 from PIL import Image
 
+from .motion_agent import CAPTION_Y
+
 from .common import DATA, jload, jsave, log, probe_duration, run as sh, theme, workdir
 
 
@@ -72,13 +74,13 @@ def qa(item):
         png = wd / "qa_frame.png"
         sh(["ffmpeg", "-y", "-ss", f"{tmid:.2f}", "-i", final, "-frames:v", "1", png])
         im = Image.open(png).convert("L")
-        y0 = int((cap["y_center"] - 0.05) * im.height)
+        y0 = int((CAPTION_Y - 0.05) * im.height)
         band = im.crop((0, y0, im.width, y0 + int(0.1 * im.height)))
         frame_ok = sum(1 for p in band.getdata() if p > 200) > 800
     checks["subtitles"] = {"ok": legible and frame_ok, "contrast": round(contrast, 1), "frame_has_text": frame_ok}
 
     safe = th["captions"]["safe_zone"]
-    checks["safe_zone"] = {"ok": cap["y_center"] <= 1 - safe["bottom"] - 0.03}
+    checks["safe_zone"] = {"ok": CAPTION_Y <= 1 - safe["bottom"] - 0.03}
 
     passed = all(c["ok"] for c in checks.values())
     res = {"passed": passed, "checks": checks}

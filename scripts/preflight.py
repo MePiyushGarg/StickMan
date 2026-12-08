@@ -47,6 +47,13 @@ try:
         add("YouTube Analytics", True, "ok", critical=False)
     except Exception as ex:
         add("YouTube Analytics", False, scrub(ex), critical=False)
+    try:
+        from agents.yt_auth import youtube as _yt
+        v = _yt().videos().list(part="id", chart="mostPopular", maxResults=1, regionCode="US").execute()
+        c = _yt().commentThreads().list(part="id", videoId=v["items"][0]["id"], maxResults=1).execute()
+        add("Comment permission", True, "token can read comments (replies need youtube.force-ssl)", critical=False)
+    except Exception as ex:
+        add("Comment permission", False, scrub(ex)[:200] + "  -> re-create the refresh token with the youtube.force-ssl scope", critical=False)
 except Exception as e:
     add("YouTube login", False, scrub(e))
 
