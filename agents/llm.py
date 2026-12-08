@@ -116,7 +116,8 @@ def generate_json(system, prompt, temperature=0.8, retries=12):
         except requests.HTTPError as e:
             code = e.response.status_code if e.response is not None else 0
             body = _scrub(e.response.text[:400]) if e.response is not None else ""
-            last = f"{model}: HTTP {code} {re.sub(r'\\s+', ' ', body)[:140]}"
+            flat = " ".join(body.split())[:140]
+            last = f"{model}: HTTP {code} {flat}"
             if code not in RETRY_STATUS:  # bad key / bad request: retrying will not help
                 raise RuntimeError(f"LLM request rejected (HTTP {code}) by {model}: {body[:300]}") from None
             if code == 404:  # retired / unavailable model: never try it again this run
