@@ -10,3 +10,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-09T08:30:00Z | PbETPk-K8Gk | What Happens When You Stop Scrolling For 7 Days? | What Happens To Your Brain When You Stop Scrolling For 7 Days? | curiosity | Day four without your phone unlocks... |
 | 2026-12-09T14:00:00Z | U2TX6EznNbI | When your broke friend splits the restaurant bill | Brokest Friend vs Richest Friend Splitting the Bill | humor | Wait, why are we paying his rent? |
 | 2026-12-09T03:30:00Z | FqNdzf3tqFI | When She Texts 'We Need To Talk...' | The 'We Need to Talk' Text Message | relatability | You know your life is over when she... |
+| 2026-12-09T03:30:00Z | JYg4tj5hj4c | The "Urgent" 4:59 PM Friday Email | The Urgent 4:59 PM Email | relatability | I was literally five seconds from freedom. |
+| 2026-12-09T08:30:00Z | z-1C49nIsAM | Never Using A Promo Code Again | Trying to Type a Coupon Code | humor | Saving two dollars just ruined my life. |
+| 2026-12-09T14:00:00Z | VpBOMHSKRiE | Elevator Silence Was Awkward Until HE Walked In | The Awkward Elevator Button Pusher | humor | Some people just want pure elevator chaos... |
