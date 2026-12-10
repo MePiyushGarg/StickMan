@@ -13,3 +13,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-09T03:30:00Z | JYg4tj5hj4c | The "Urgent" 4:59 PM Friday Email | The Urgent 4:59 PM Email | relatability | I was literally five seconds from freedom. |
 | 2026-12-09T08:30:00Z | z-1C49nIsAM | Never Using A Promo Code Again | Trying to Type a Coupon Code | humor | Saving two dollars just ruined my life. |
 | 2026-12-09T14:00:00Z | VpBOMHSKRiE | Elevator Silence Was Awkward Until HE Walked In | The Awkward Elevator Button Pusher | humor | Some people just want pure elevator chaos... |
+| 2026-12-10T08:30:00Z | ukRuNPDv2OY | The Worst Audience For Parallel Parking | The Parallel Parking Audience | shock | Bro, they just pulled out score cards... |
+| 2026-12-10T14:00:00Z | 75_oWKoGtv8 | Why is finding the tape edge an Olympic sport? | Finding the Tape Edge | relatability | I am actively being gaslit by tape... |
+| 2026-12-11T03:30:00Z | d4Lk6Vzzh7M | When 4th Grade Math Breaks a Grown Man | Dad vs 4th Grade Math | humor | Since when does basic addition have letters?! |

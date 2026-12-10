@@ -109,9 +109,9 @@
         "animation"
       ],
       "seo_cluster": "driving fails humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "ukRuNPDv2OY",
       "error": null
     },
     {
@@ -131,9 +131,9 @@
         "humor"
       ],
       "seo_cluster": "daily life struggles",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "75_oWKoGtv8",
       "error": null
     },
     {
@@ -153,9 +153,9 @@
         "relatable animation"
       ],
       "seo_cluster": "parenting comedy skit",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "d4Lk6Vzzh7M",
       "error": null
     },
     {
