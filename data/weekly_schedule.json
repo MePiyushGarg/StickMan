@@ -175,9 +175,9 @@
         "relatable"
       ],
       "seo_cluster": "awkward small talk",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "wNedtzGeJ_w",
       "error": null
     },
     {
@@ -197,9 +197,9 @@
         "comedy"
       ],
       "seo_cluster": "dining fails humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "f5ULdyrjdMk",
       "error": null
     },
     {
@@ -219,9 +219,9 @@
         "memes"
       ],
       "seo_cluster": "tv binge humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "OnU5xorDock",
       "error": null
     },
     {

@@ -16,3 +16,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-10T08:30:00Z | ukRuNPDv2OY | The Worst Audience For Parallel Parking | The Parallel Parking Audience | shock | Bro, they just pulled out score cards... |
 | 2026-12-10T14:00:00Z | 75_oWKoGtv8 | Why is finding the tape edge an Olympic sport? | Finding the Tape Edge | relatability | I am actively being gaslit by tape... |
 | 2026-12-11T03:30:00Z | d4Lk6Vzzh7M | When 4th Grade Math Breaks a Grown Man | Dad vs 4th Grade Math | humor | Since when does basic addition have letters?! |
+| 2026-12-11T08:30:00Z | wNedtzGeJ_w | Anything To Avoid Taxi Small Talk... | The Uncomfortable Taxi Conversation | humor | Sell the offshore assets, Greg, sell everything! |
+| 2026-12-11T14:00:00Z | f5ULdyrjdMk | The Soup Is NOT Hot, I Promise | Eating Hot Soup in Public | shock | I literally just swallowed pure lava, so... |
+| 2026-12-12T03:30:00Z | OnU5xorDock | Never skip the intro around this guy... | The Skip Intro Debate | humor | You're spitting on the animator's vision! |
