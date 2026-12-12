@@ -19,3 +19,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-11T08:30:00Z | wNedtzGeJ_w | Anything To Avoid Taxi Small Talk... | The Uncomfortable Taxi Conversation | humor | Sell the offshore assets, Greg, sell everything! |
 | 2026-12-11T14:00:00Z | f5ULdyrjdMk | The Soup Is NOT Hot, I Promise | Eating Hot Soup in Public | shock | I literally just swallowed pure lava, so... |
 | 2026-12-12T03:30:00Z | OnU5xorDock | Never skip the intro around this guy... | The Skip Intro Debate | humor | You're spitting on the animator's vision! |
+| 2026-12-12T08:30:00Z | D8DE6eax9TE | Why You Should NEVER Read Page 42 | Reading Terms and Conditions | curiosity | Why does this flashlight app want my son?! |
+| 2026-12-12T14:00:00Z | wciWMnLOmYs | The Worst Mistake You Can Make at 3AM | The Nighttime Auto-Play Video | shock | My entire neighborhood just woke up screaming! |
+| 2026-12-13T03:30:00Z | ydf2rAJYqEo | Performing Surgery On Our Last Meal | Splitting a Single Grape | humor | If you sneeze, we literally starve tonight. |

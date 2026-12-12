@@ -241,9 +241,9 @@
         "comedy"
       ],
       "seo_cluster": "tech user humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "D8DE6eax9TE",
       "error": null
     },
     {
@@ -263,9 +263,9 @@
         "loud noise"
       ],
       "seo_cluster": "night phone humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "wciWMnLOmYs",
       "error": null
     },
     {
@@ -285,9 +285,9 @@
         "animation"
       ],
       "seo_cluster": "broke life humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "ydf2rAJYqEo",
       "error": null
     },
     {
