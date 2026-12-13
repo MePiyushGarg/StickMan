@@ -22,3 +22,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-12T08:30:00Z | D8DE6eax9TE | Why You Should NEVER Read Page 42 | Reading Terms and Conditions | curiosity | Why does this flashlight app want my son?! |
 | 2026-12-12T14:00:00Z | wciWMnLOmYs | The Worst Mistake You Can Make at 3AM | The Nighttime Auto-Play Video | shock | My entire neighborhood just woke up screaming! |
 | 2026-12-13T03:30:00Z | ydf2rAJYqEo | Performing Surgery On Our Last Meal | Splitting a Single Grape | humor | If you sneeze, we literally starve tonight. |
+| 2026-12-13T08:30:00Z | 4j_Mx7dG5hI | The trench coat was a terrible idea... | Sneaking Snacks into Movies | humor | Act natural, the pizza is getting sweaty... |
+| 2026-12-13T14:00:00Z | y0PLNqADIeU | The Worst Audio Bug in Gaming History | Headphones On Backwards | humor | I just wrote a massive rage report... |
+| 2026-12-14T03:30:00Z | orjFWvrPrvg | Checking The Empty Fridge Until Food Spawns | The Infinite Fridge Loop | curiosity | My fridge is definitely hiding snacks today. |

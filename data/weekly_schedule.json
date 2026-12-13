@@ -307,9 +307,9 @@
         "comedy"
       ],
       "seo_cluster": "cinema movie humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "4j_Mx7dG5hI",
       "error": null
     },
     {
@@ -329,9 +329,9 @@
         "comedy"
       ],
       "seo_cluster": "gaming fails humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "y0PLNqADIeU",
       "error": null
     },
     {
@@ -351,9 +351,9 @@
         "comedy"
       ],
       "seo_cluster": "food kitchen humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "orjFWvrPrvg",
       "error": null
     },
     {
