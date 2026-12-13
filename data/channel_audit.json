@@ -1,57 +1,87 @@
 {
-  "generated_at": "2026-12-08T05:02:25.882678Z",
+  "generated_at": "2026-12-13T11:53:54.052182Z",
   "channel": {
     "id": "UCSfjZckJdMPau_8VJQxBQvg",
     "title": "Stick Riot",
     "description": "",
     "keywords": "",
     "stats": {
-      "viewCount": "0",
-      "subscriberCount": "0",
+      "viewCount": "5011",
+      "subscriberCount": "4",
       "hiddenSubscriberCount": false,
-      "videoCount": "1"
+      "videoCount": "19"
     }
   },
   "top_titles": [
     {
-      "title": "Intelligence vs Wisdom vs Knowledge in a Deadly Maze",
-      "views": 4
+      "title": "When She Texts 'We Need To Talk...'",
+      "views": 1055
     },
     {
-      "title": "When your broke friend splits the restaurant bill",
-      "views": 3
-    },
-    {
-      "title": "What Happens When You Stop Scrolling For 7 Days?",
-      "views": 2
-    },
-    {
-      "title": "Why do introverts always do this at parties?",
-      "views": 1
+      "title": "The Soup Is NOT Hot, I Promise",
+      "views": 1038
     },
     {
       "title": "$1 vs $1,000,000 Coffee Scale!",
-      "views": 1
+      "views": 1022
     },
     {
-      "title": "When She Texts 'We Need To Talk...'",
-      "views": 0
+      "title": "Never skip the intro around this guy...",
+      "views": 899
+    },
+    {
+      "title": "Performing Surgery On Our Last Meal",
+      "views": 681
+    },
+    {
+      "title": "When 4th Grade Math Breaks a Grown Man",
+      "views": 644
+    },
+    {
+      "title": "The trench coat was a terrible idea...",
+      "views": 593
+    },
+    {
+      "title": "Why do introverts always do this at parties?",
+      "views": 152
+    },
+    {
+      "title": "Why You Should NEVER Read Page 42",
+      "views": 143
+    },
+    {
+      "title": "Why is finding the tape edge an Olympic sport?",
+      "views": 135
     }
   ],
   "recent_titles": [
+    "When She Texts 'We Need To Talk...'",
+    "The Soup Is NOT Hot, I Promise",
+    "$1 vs $1,000,000 Coffee Scale!",
+    "Never skip the intro around this guy...",
+    "Performing Surgery On Our Last Meal",
+    "When 4th Grade Math Breaks a Grown Man",
+    "The trench coat was a terrible idea...",
+    "Why do introverts always do this at parties?",
+    "Why You Should NEVER Read Page 42",
+    "Why is finding the tape edge an Olympic sport?",
+    "Anything To Avoid Taxi Small Talk...",
+    "The \"Urgent\" 4:59 PM Friday Email",
+    "The Worst Mistake You Can Make at 3AM",
+    "The Worst Audience For Parallel Parking",
     "Intelligence vs Wisdom vs Knowledge in a Deadly Maze",
+    "Elevator Silence Was Awkward Until HE Walked In",
     "When your broke friend splits the restaurant bill",
     "What Happens When You Stop Scrolling For 7 Days?",
-    "Why do introverts always do this at parties?",
-    "$1 vs $1,000,000 Coffee Scale!",
-    "When She Texts 'We Need To Talk...'"
+    "Never Using A Promo Code Again",
+    "Checking The Empty Fridge Until Food Spawns"
   ],
   "last_90d": [
-    0,
-    0,
-    0,
-    0,
-    0
+    2615,
+    426,
+    16,
+    43.2,
+    1
   ],
   "last_90d_columns": [
     "views",
@@ -60,6 +90,47 @@
     "averageViewPercentage",
     "subscribersGained"
   ],
-  "geography": [],
+  "geography": [
+    [
+      "US",
+      1332
+    ],
+    [
+      "IN",
+      128
+    ],
+    [
+      "GB",
+      70
+    ],
+    [
+      "ID",
+      52
+    ],
+    [
+      "DE",
+      45
+    ],
+    [
+      "VN",
+      43
+    ],
+    [
+      "ZA",
+      41
+    ],
+    [
+      "RO",
+      36
+    ],
+    [
+      "PH",
+      29
+    ],
+    [
+      "FI",
+      28
+    ]
+  ],
   "swipe_away_note": "The public APIs do not expose Shorts swipe-away rate. averageViewPercentage is used as the closest retention proxy."
 }
