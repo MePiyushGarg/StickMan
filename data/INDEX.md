@@ -25,3 +25,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-13T08:30:00Z | 4j_Mx7dG5hI | The trench coat was a terrible idea... | Sneaking Snacks into Movies | humor | Act natural, the pizza is getting sweaty... |
 | 2026-12-13T14:00:00Z | y0PLNqADIeU | The Worst Audio Bug in Gaming History | Headphones On Backwards | humor | I just wrote a massive rage report... |
 | 2026-12-14T03:30:00Z | orjFWvrPrvg | Checking The Empty Fridge Until Food Spawns | The Infinite Fridge Loop | curiosity | My fridge is definitely hiding snacks today. |
+| 2026-12-14T08:30:00Z | sf_3JTLc264 | The Scariest 0.5 Seconds of Your Life | When You Miss One Step on the Stairs | shock | I literally accepted my own death when... |
+| 2026-12-14T14:00:00Z | KMgIcNyswpk | He ruined my life and I said thank you | The Haircut Mirror Reveal | humor | I just tipped a man for ruining me... |
+| 2026-12-15T03:30:00Z | hlctFNTlzQA | Accidentally Hitting FaceTime at 3 AM | Accidental Video Call Panic | shock | I need to drown this phone immediately because... |

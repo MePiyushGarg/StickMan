@@ -43,9 +43,9 @@
         "relatable"
       ],
       "seo_cluster": "daily accidents",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "sf_3JTLc264",
       "error": null
     },
     {
@@ -65,9 +65,9 @@
         "relatable skit"
       ],
       "seo_cluster": "awkward service",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "KMgIcNyswpk",
       "error": null
     },
     {
@@ -87,9 +87,9 @@
         "funny comedy"
       ],
       "seo_cluster": "tech fails",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "hlctFNTlzQA",
       "error": null
     },
     {
