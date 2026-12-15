@@ -7,3 +7,6 @@
 2026-12-07T13:04:04.473586+00:00 2026-12-08-s2-the-1-vs-the-99-sleeping-hab RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404
 2026-12-07T13:09:47.747078+00:00 2026-12-08-s2-the-1-vs-the-99-sleeping-hab RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404
 2026-12-07T13:13:24.732493+00:00 2026-12-08-s2-the-1-vs-the-99-sleeping-hab RuntimeError: LLM call failed after 8 tries: gemini-2.0-flash: HTTP 404
+2026-12-15T11:51:41.151658+00:00 2026-12-15-s3-the-phantom-pocket-vibration RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})
+2026-12-15T12:04:02.638273+00:00 2026-12-16-s1-walking-behind-someone-slow- RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})
+2026-12-15T12:10:21.400700+00:00 2026-12-16-s2-the-reply-all-office-disaste RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})

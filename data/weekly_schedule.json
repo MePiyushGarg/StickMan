@@ -131,10 +131,10 @@
         "comedy"
       ],
       "seo_cluster": "tech habits",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-16-s1-walking-behind-someone-slow-",
@@ -153,10 +153,10 @@
         "relatable skit"
       ],
       "seo_cluster": "public awkwardness",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-16-s2-the-reply-all-office-disaste",
@@ -175,10 +175,10 @@
         "stickman animation"
       ],
       "seo_cluster": "office comedy",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-16-s3-trying-to-open-a-fresh-produ",
