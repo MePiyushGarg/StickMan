@@ -220,7 +220,7 @@
       ],
       "seo_cluster": "messy fails",
       "status": "failed",
-      "attempts": 1,
+      "attempts": 2,
       "video_id": null,
       "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
@@ -241,10 +241,10 @@
         "humor"
       ],
       "seo_cluster": "social anxiety",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-17-s3-the-awkward-goodbye-after-sa",
@@ -263,10 +263,10 @@
         "relatable comedy"
       ],
       "seo_cluster": "social anxiety",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-18-s1-typing-a-password-while-some",
