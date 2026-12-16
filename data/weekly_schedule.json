@@ -176,7 +176,7 @@
       ],
       "seo_cluster": "office comedy",
       "status": "failed",
-      "attempts": 1,
+      "attempts": 2,
       "video_id": null,
       "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
@@ -197,10 +197,10 @@
         "humor"
       ],
       "seo_cluster": "supermarket problems",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-17-s1-sneezing-while-holding-hot-c",
@@ -219,10 +219,10 @@
         "comedy short"
       ],
       "seo_cluster": "messy fails",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-17-s2-when-you-can-t-remember-thei",
