@@ -285,10 +285,10 @@
         "comedy animation"
       ],
       "seo_cluster": "performance anxiety",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-18-s2-the-mysterious-shower-temper",
@@ -307,10 +307,10 @@
         "funny skit"
       ],
       "seo_cluster": "bathroom struggles",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-18-s3-when-your-dog-stares-at-an-e",
@@ -329,10 +329,10 @@
         "short comedy"
       ],
       "seo_cluster": "paranormal humor",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-19-s1-the-delivery-driver-eye-cont",
