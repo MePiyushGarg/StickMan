@@ -351,10 +351,10 @@
         "humor"
       ],
       "seo_cluster": "introvert life",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-19-s2-opening-the-refrigerator-aft",
@@ -373,10 +373,10 @@
         "stickman cartoon"
       ],
       "seo_cluster": "family drama",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-19-s3-the-overconfident-gps-route",
@@ -395,10 +395,10 @@
         "funny animation"
       ],
       "seo_cluster": "driving fails",
-      "status": "pending",
-      "attempts": 0,
+      "status": "failed",
+      "attempts": 1,
       "video_id": null,
-      "error": null
+      "error": "RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
     },
     {
       "id": "2026-12-20-s1-trying-to-put-out-a-scented-",
