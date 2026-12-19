@@ -1,87 +1,87 @@
 {
-  "generated_at": "2026-12-13T11:53:54.052182Z",
+  "generated_at": "2026-12-19T04:37:40.916977Z",
   "channel": {
     "id": "UCSfjZckJdMPau_8VJQxBQvg",
     "title": "Stick Riot",
     "description": "",
     "keywords": "",
     "stats": {
-      "viewCount": "5011",
+      "viewCount": "8810",
       "subscriberCount": "4",
       "hiddenSubscriberCount": false,
-      "videoCount": "19"
+      "videoCount": "24"
     }
   },
   "top_titles": [
     {
       "title": "When She Texts 'We Need To Talk...'",
-      "views": 1055
+      "views": 1056
     },
     {
       "title": "The Soup Is NOT Hot, I Promise",
-      "views": 1038
+      "views": 1041
     },
     {
       "title": "$1 vs $1,000,000 Coffee Scale!",
       "views": 1022
     },
     {
+      "title": "The trench coat was a terrible idea...",
+      "views": 1007
+    },
+    {
       "title": "Never skip the intro around this guy...",
-      "views": 899
+      "views": 935
     },
     {
       "title": "Performing Surgery On Our Last Meal",
-      "views": 681
+      "views": 924
+    },
+    {
+      "title": "The Scariest 0.5 Seconds of Your Life",
+      "views": 745
     },
     {
       "title": "When 4th Grade Math Breaks a Grown Man",
       "views": 644
     },
     {
-      "title": "The trench coat was a terrible idea...",
-      "views": 593
+      "title": "Checking The Empty Fridge Until Food Spawns",
+      "views": 243
     },
     {
-      "title": "Why do introverts always do this at parties?",
-      "views": 152
-    },
-    {
-      "title": "Why You Should NEVER Read Page 42",
-      "views": 143
-    },
-    {
-      "title": "Why is finding the tape edge an Olympic sport?",
-      "views": 135
+      "title": "He ruined my life and I said thank you",
+      "views": 206
     }
   ],
   "recent_titles": [
     "When She Texts 'We Need To Talk...'",
     "The Soup Is NOT Hot, I Promise",
     "$1 vs $1,000,000 Coffee Scale!",
+    "The trench coat was a terrible idea...",
     "Never skip the intro around this guy...",
     "Performing Surgery On Our Last Meal",
+    "The Scariest 0.5 Seconds of Your Life",
     "When 4th Grade Math Breaks a Grown Man",
-    "The trench coat was a terrible idea...",
-    "Why do introverts always do this at parties?",
+    "Checking The Empty Fridge Until Food Spawns",
+    "He ruined my life and I said thank you",
     "Why You Should NEVER Read Page 42",
+    "Why do introverts always do this at parties?",
     "Why is finding the tape edge an Olympic sport?",
     "Anything To Avoid Taxi Small Talk...",
     "The \"Urgent\" 4:59 PM Friday Email",
+    "The Worst Audio Bug in Gaming History",
     "The Worst Mistake You Can Make at 3AM",
     "The Worst Audience For Parallel Parking",
     "Intelligence vs Wisdom vs Knowledge in a Deadly Maze",
-    "Elevator Silence Was Awkward Until HE Walked In",
-    "When your broke friend splits the restaurant bill",
-    "What Happens When You Stop Scrolling For 7 Days?",
-    "Never Using A Promo Code Again",
-    "Checking The Empty Fridge Until Food Spawns"
+    "Elevator Silence Was Awkward Until HE Walked In"
   ],
   "last_90d": [
-    2615,
-    426,
+    8809,
+    1418,
     16,
-    43.2,
-    1
+    43.95,
+    8
   ],
   "last_90d_columns": [
     "views",
@@ -93,43 +93,43 @@
   "geography": [
     [
       "US",
-      1332
+      4227
     ],
     [
       "IN",
-      128
-    ],
-    [
-      "GB",
-      70
-    ],
-    [
-      "ID",
-      52
-    ],
-    [
-      "DE",
-      45
-    ],
-    [
-      "VN",
-      43
-    ],
-    [
-      "ZA",
-      41
-    ],
-    [
-      "RO",
-      36
+      507
     ],
     [
       "PH",
-      29
+      414
     ],
     [
-      "FI",
-      28
+      "GB",
+      359
+    ],
+    [
+      "ID",
+      224
+    ],
+    [
+      "ZA",
+      120
+    ],
+    [
+      "DE",
+      95
+    ],
+    [
+      "RO",
+      86
+    ],
+    [
+      "VN",
+      63
+    ],
+    [
+      "MY",
+      57
     ]
   ],
   "swipe_away_note": "The public APIs do not expose Shorts swipe-away rate. averageViewPercentage is used as the closest retention proxy."
