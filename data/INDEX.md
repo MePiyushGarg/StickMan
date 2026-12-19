@@ -31,3 +31,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-20T03:00:00Z | QsN6Wr1JKL0 | Turn Down the Music, I'm Trying to See! | Lowering the Car Music to See Better | relatability | My ears are officially blinding my eyes. |
 | 2026-12-20T08:00:00Z | fehupqk5xoc | The Ultimate Sibling War Crime | The Sibling Who Leaves Your Door Ajar | humor | I live with a literal war criminal. |
 | 2026-12-20T14:00:00Z | W7Z_CoPJjO4 | Liked a 2017 vacation photo by accident... | Accidental Heart on a 2017 Photo | shock | I need to fake my own death immediately. |
+| 2026-12-21T03:00:00Z | uuP3tThP3a8 | When the bathroom sensor decides you don't exist | The Automatic Sink That Won't Detect You | humor | Just give me one drop, you monster! |
+| 2026-12-21T08:00:00Z | 2pwW9lMfGdE | The Biggest Lie In Dating History | The 'Only One More Fry' Lie | relatability | I swear this is my last one, unless... |
+| 2026-12-21T14:00:00Z | WDhCfFooS6w | The Most Disrespectful Snack Machine | The Vending Machine Crumpled Dollar Battle | humor | You spit this out one more time... |

@@ -87,9 +87,9 @@
         "comedy sketch"
       ],
       "seo_cluster": "public restroom fails",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "uuP3tThP3a8",
       "error": null
     },
     {
@@ -109,9 +109,9 @@
         "food humor"
       ],
       "seo_cluster": "dating food habits",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "2pwW9lMfGdE",
       "error": null
     },
     {
@@ -131,9 +131,9 @@
         "funny animation"
       ],
       "seo_cluster": "vending machine struggle",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "WDhCfFooS6w",
       "error": null
     },
     {
