@@ -21,9 +21,9 @@
         "funny animation"
       ],
       "seo_cluster": "driving relatable comedy",
-      "status": "pending",
-      "attempts": 1,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 2,
+      "video_id": "QsN6Wr1JKL0",
       "error": null
     },
     {
@@ -43,9 +43,9 @@
         "cartoon comedy"
       ],
       "seo_cluster": "sibling relatable comedy",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "fehupqk5xoc",
       "error": null
     },
     {
@@ -65,9 +65,9 @@
         "funny short"
       ],
       "seo_cluster": "social media awkwardness",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "W7Z_CoPJjO4",
       "error": null
     },
     {

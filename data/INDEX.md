@@ -28,3 +28,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-14T08:30:00Z | sf_3JTLc264 | The Scariest 0.5 Seconds of Your Life | When You Miss One Step on the Stairs | shock | I literally accepted my own death when... |
 | 2026-12-14T14:00:00Z | KMgIcNyswpk | He ruined my life and I said thank you | The Haircut Mirror Reveal | humor | I just tipped a man for ruining me... |
 | 2026-12-15T03:30:00Z | hlctFNTlzQA | Accidentally Hitting FaceTime at 3 AM | Accidental Video Call Panic | shock | I need to drown this phone immediately because... |
+| 2026-12-20T03:00:00Z | QsN6Wr1JKL0 | Turn Down the Music, I'm Trying to See! | Lowering the Car Music to See Better | relatability | My ears are officially blinding my eyes. |
+| 2026-12-20T08:00:00Z | fehupqk5xoc | The Ultimate Sibling War Crime | The Sibling Who Leaves Your Door Ajar | humor | I live with a literal war criminal. |
+| 2026-12-20T14:00:00Z | W7Z_CoPJjO4 | Liked a 2017 vacation photo by accident... | Accidental Heart on a 2017 Photo | shock | I need to fake my own death immediately. |
