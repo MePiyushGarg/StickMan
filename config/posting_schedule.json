@@ -25,22 +25,22 @@
   "peak_windows": [
     {
       "hour_local": 9,
-      "score": 1.153,
+      "score": 1.163,
       "videos": 9
     },
     {
       "hour_local": 14,
-      "score": 1.037,
+      "score": 1.014,
       "videos": 7
     },
     {
       "hour_local": 20,
-      "score": 0.797,
+      "score": 0.807,
       "videos": 8
     }
   ],
   "source": "analytics",
-  "updated_at": "2026-12-19T04:37:42Z",
+  "updated_at": "2026-12-20T03:49:39Z",
   "history": [
     {
       "at": "2026-12-19T04:37:42Z",
@@ -59,6 +59,40 @@
         }
       ],
       "peak_windows": []
+    },
+    {
+      "at": "2026-12-20T03:49:39Z",
+      "slots": [
+        {
+          "slot": 1,
+          "local_time": "08:30"
+        },
+        {
+          "slot": 2,
+          "local_time": "13:30"
+        },
+        {
+          "slot": 3,
+          "local_time": "19:30"
+        }
+      ],
+      "peak_windows": [
+        {
+          "hour_local": 9,
+          "score": 1.153,
+          "videos": 9
+        },
+        {
+          "hour_local": 14,
+          "score": 1.037,
+          "videos": 7
+        },
+        {
+          "hour_local": 20,
+          "score": 0.797,
+          "videos": 8
+        }
+      ]
     }
   ]
 }

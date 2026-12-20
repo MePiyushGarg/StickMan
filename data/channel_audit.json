@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-19T04:37:40.916977Z",
+  "generated_at": "2026-12-20T03:49:37.992340Z",
   "channel": {
     "id": "UCSfjZckJdMPau_8VJQxBQvg",
     "title": "Stick Riot",
     "description": "",
     "keywords": "",
     "stats": {
-      "viewCount": "8810",
+      "viewCount": "8811",
       "subscriberCount": "4",
       "hiddenSubscriberCount": false,
-      "videoCount": "24"
+      "videoCount": "25"
     }
   },
   "top_titles": [
@@ -27,7 +27,7 @@
     },
     {
       "title": "The trench coat was a terrible idea...",
-      "views": 1007
+      "views": 1008
     },
     {
       "title": "Never skip the intro around this guy...",
@@ -50,8 +50,8 @@
       "views": 243
     },
     {
-      "title": "He ruined my life and I said thank you",
-      "views": 206
+      "title": "Turn Down the Music, I'm Trying to See!",
+      "views": 240
     }
   ],
   "recent_titles": [
@@ -64,6 +64,7 @@
     "The Scariest 0.5 Seconds of Your Life",
     "When 4th Grade Math Breaks a Grown Man",
     "Checking The Empty Fridge Until Food Spawns",
+    "Turn Down the Music, I'm Trying to See!",
     "He ruined my life and I said thank you",
     "Why You Should NEVER Read Page 42",
     "Why do introverts always do this at parties?",
@@ -73,11 +74,10 @@
     "The Worst Audio Bug in Gaming History",
     "The Worst Mistake You Can Make at 3AM",
     "The Worst Audience For Parallel Parking",
-    "Intelligence vs Wisdom vs Knowledge in a Deadly Maze",
-    "Elevator Silence Was Awkward Until HE Walked In"
+    "Intelligence vs Wisdom vs Knowledge in a Deadly Maze"
   ],
   "last_90d": [
-    8809,
+    8810,
     1418,
     16,
     43.95,
