@@ -34,3 +34,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-21T03:00:00Z | uuP3tThP3a8 | When the bathroom sensor decides you don't exist | The Automatic Sink That Won't Detect You | humor | Just give me one drop, you monster! |
 | 2026-12-21T08:00:00Z | 2pwW9lMfGdE | The Biggest Lie In Dating History | The 'Only One More Fry' Lie | relatability | I swear this is my last one, unless... |
 | 2026-12-21T14:00:00Z | WDhCfFooS6w | The Most Disrespectful Snack Machine | The Vending Machine Crumpled Dollar Battle | humor | You spit this out one more time... |
+| 2026-12-21T03:00:00Z | ADKeHrVQ7K0 | Never Say 'You Too' to the Cashier... | The 'Is It Meant For Here or To Go' Confusion | humor | Just bag me up with the fries because... |
+| 2026-12-21T08:00:00Z | 0uurS8z0FZs | It's Definitely Just A Scratch, Right? | The Phone Screen Crack Denial | shock | That sickening crunch was just my ankle... |
+| 2026-12-21T14:00:00Z | PTgNb7ZJtVM | Never Try To Fold A Fitted Sheet Alone | Trying to Fold a Fitted Sheet Alone | humor | I swear this fitted sheet has hands because... |
