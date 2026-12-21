@@ -87,9 +87,9 @@
         "animation"
       ],
       "seo_cluster": "office humor",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "ErJ0ZRr1AHc",
       "error": null
     },
     {
@@ -109,9 +109,9 @@
         "animation"
       ],
       "seo_cluster": "midnight snacking",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "gYrJiISZQ9s",
       "error": null
     },
     {
@@ -131,9 +131,9 @@
         "animation"
       ],
       "seo_cluster": "shopping awkwardness",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "UQ6kUNj14Ak",
       "error": null
     },
     {

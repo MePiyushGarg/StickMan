@@ -37,3 +37,6 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-21T03:00:00Z | ADKeHrVQ7K0 | Never Say 'You Too' to the Cashier... | The 'Is It Meant For Here or To Go' Confusion | humor | Just bag me up with the fries because... |
 | 2026-12-21T08:00:00Z | 0uurS8z0FZs | It's Definitely Just A Scratch, Right? | The Phone Screen Crack Denial | shock | That sickening crunch was just my ankle... |
 | 2026-12-21T14:00:00Z | PTgNb7ZJtVM | Never Try To Fold A Fitted Sheet Alone | Trying to Fold a Fitted Sheet Alone | humor | I swear this fitted sheet has hands because... |
+| 2026-12-22T03:00:00Z | ErJ0ZRr1AHc | Never Say 'Quick Question' At 4:59 PM... | The 'Quick Question' That Lasts Two Hours | humor | Dude, nobody survives a question at four fifty-nine! |
+| 2026-12-22T08:00:00Z | gYrJiISZQ9s | Stopping the microwave at 0:01... | The Microwave Beep at 3 AM | shock | I am literally defusing a midnight burrito. |
+| 2026-12-22T14:00:00Z | UQ6kUNj14Ak | The Ultimate Checkout Escape Plan 🌿 | The 'Do You Have a Loyalty Card?' Panic | humor | Sir, I am officially a ficus tree... |
