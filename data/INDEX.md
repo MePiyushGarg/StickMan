@@ -40,3 +40,5 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-22T03:00:00Z | ErJ0ZRr1AHc | Never Say 'Quick Question' At 4:59 PM... | The 'Quick Question' That Lasts Two Hours | humor | Dude, nobody survives a question at four fifty-nine! |
 | 2026-12-22T08:00:00Z | gYrJiISZQ9s | Stopping the microwave at 0:01... | The Microwave Beep at 3 AM | shock | I am literally defusing a midnight burrito. |
 | 2026-12-22T14:00:00Z | UQ6kUNj14Ak | The Ultimate Checkout Escape Plan 🌿 | The 'Do You Have a Loyalty Card?' Panic | humor | Sir, I am officially a ficus tree... |
+| 2026-12-23T03:00:00Z | UW-a5Q6nisk | When Autocorrect Takes Things WAY Too Far | When Autocorrect Tries to Help | shock | The FBI is outside my house because... |
+| 2026-12-23T14:00:00Z | mYn9wgTZ_pc | I judge my entire life on this shot | The Public Trash Can Basketball Shot | humor | I judge my entire worth on this... |
