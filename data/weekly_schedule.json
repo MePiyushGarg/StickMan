@@ -219,9 +219,9 @@
         "animation"
       ],
       "seo_cluster": "tech struggles",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "JXIMs65NjM0",
       "error": null
     },
     {
@@ -241,9 +241,9 @@
         "animation"
       ],
       "seo_cluster": "money traps",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "KCcmXg2eQ18",
       "error": null
     },
     {
@@ -263,9 +263,9 @@
         "relatable"
       ],
       "seo_cluster": "school struggles",
-      "status": "pending",
-      "attempts": 0,
-      "video_id": null,
+      "status": "scheduled",
+      "attempts": 1,
+      "video_id": "AfzV2YZApUM",
       "error": null
     },
     {
