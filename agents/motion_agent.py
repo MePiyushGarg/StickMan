@@ -20,6 +20,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from .common import DATA, ROOT, jload, log, theme, workdir
+from .fighters import FIGHTERS
+from . import arenas
 
 W, H, FPS = 1080, 1920, 30
 GROUND_Y = 1110
@@ -29,7 +31,19 @@ CX = 500                                   # horizontal centre of the stage (kee
 BASE_SCALE = {1: 0.92, 2: 0.78, 3: 0.60}
 SLOTS_X = {1: [500], 2: [300, 700], 3: [195, 490, 785]}
 ZOOM_RANGE = {1: 0.18, 2: 0.12, 3: 0.06}   # max extra zoom per character count
-SUPPORT_COLORS = ["#4DD0E1", "#FF6B9A"]    # supporting characters (hero uses the brand accent)
+
+
+def set_layout(landscape=False):
+    """Vertical 9:16 for Shorts, 16:9 for the Sunday long video."""
+    global W, H, GROUND_Y, TITLE_Y, CAPTION_Y, CX, BASE_SCALE, SLOTS_X
+    if landscape:
+        W, H, GROUND_Y, TITLE_Y, CAPTION_Y, CX = 1920, 1080, 800, 0.12, 0.89, 960
+        BASE_SCALE = {1: 0.88, 2: 0.82, 3: 0.72}
+        SLOTS_X = {1: [960], 2: [600, 1320], 3: [430, 960, 1490]}
+    else:
+        W, H, GROUND_Y, TITLE_Y, CAPTION_Y, CX = 1080, 1920, 1110, 0.14, 0.68, 500
+        BASE_SCALE = {1: 0.92, 2: 0.78, 3: 0.60}
+        SLOTS_X = {1: [500], 2: [300, 700], 3: [195, 490, 785]}
 
 
 # ---------- small utils ----------
@@ -95,7 +109,38 @@ POSES = {
     "facepalm": P(elbow_r=(85, -165), hand_r=(15, -290)),
     "wave": P(elbow_r=(110, -200), hand_r=(150, -290)),
     "run_a": _run_a, "run_b": _run_b,
+    # fight poses (drawn facing right, mirrored for fighters on the right)
+    "punch": P(neck=(35, -200), head=(55, -275), elbow_r=(140, -185), hand_r=(250, -195), elbow_l=(-60, -150),
+               hand_l=(-10, -220), foot_l=(-110, 260), knee_r=(70, 130), foot_r=(95, 260)),
+    "kick": P(neck=(-45, -195), head=(-70, -270), knee_r=(110, -10), foot_r=(235, -60), foot_l=(-40, 260),
+              hand_l=(-140, -170), hand_r=(40, -200)),
+    "slash": P(neck=(30, -200), head=(45, -278), elbow_r=(120, -140), hand_r=(175, -60), foot_l=(-105, 260),
+               foot_r=(100, 260)),
+    "block": P(elbow_l=(70, -150), hand_l=(60, -270), elbow_r=(100, -140), hand_r=(75, -260),
+               foot_l=(-90, 260), foot_r=(70, 260)),
+    "jump": P(knee_l=(-90, 60), foot_l=(-40, 150), knee_r=(80, 50), foot_r=(60, 160), hand_l=(-150, -250),
+              hand_r=(150, -250)),
+    "hit": P(neck=(-75, -190), head=(-120, -250), elbow_l=(-140, -200), hand_l=(-190, -260),
+             elbow_r=(20, -230), hand_r=(70, -300), knee_r=(75, 100), foot_r=(130, 200)),
+    "down": P(hip=(0, 215), neck=(-170, 200), head=(-250, 190), elbow_l=(-150, 250), hand_l=(-90, 258),
+              elbow_r=(-110, 160), hand_r=(-40, 190), knee_l=(90, 180), foot_l=(180, 258), knee_r=(80, 250),
+              foot_r=(190, 260)),
 }
+ATTACKS = ("punch", "kick", "slash")
+
+
+def mirror(p):
+    return {j: (-x, y) for j, (x, y) in p.items()}
+
+
+def impact(d, x, y, tl, k, col):
+    if tl > 0.3:
+        return
+    r = (60 + 500 * tl) * k
+    for i in range(10):
+        a = i * math.tau / 10
+        d.line([(x + math.cos(a) * r * .45, y + math.sin(a) * r * .45),
+                (x + math.cos(a) * r, y + math.sin(a) * r)], fill=col, width=max(4, int(12 * k)))
 
 
 def pose_at(name, t):
@@ -381,16 +426,11 @@ def draw_bg(d, th, z, dx, scroll):
 
 # ---------- cast / scene preparation ----------
 def prep_cast(sc, th):
-    cast = sc.get("cast") or [{"id": "hero", "name": "", "accessory": th["hero"]["accessory"]}]
     out = {}
-    for i, c in enumerate(cast[:3]):
+    for i, c in enumerate((sc.get("cast") or [{"id": "hero"}])[:3]):
         cid = "hero" if i == 0 else c["id"]
-        out[cid] = {
-            "name": c.get("name", ""),
-            "acc": th["hero"]["accessory"] if i == 0 else c.get("accessory", "none"),
-            "color": hexc(th["palette"]["accent"]) if i == 0 else hexc(SUPPORT_COLORS[(i - 1) % 2]),
-            "order": i,
-        }
+        f = FIGHTERS.get(cid, FIGHTERS["blue"])
+        out[cid] = {"name": f["name"], "acc": f["accessory"], "color": hexc(f["color"]), "order": i}
     return out
 
 
@@ -412,6 +452,7 @@ def run(item):
     pal = th["palette"]
     bg, stroke = hexc(pal["background"]), hexc(pal["stroke"])
     cast = prep_cast(sc, th)
+    arena = arenas.pick(sc.get("arena"), item["id"].removeprefix("long-"))
     scenes = []
     for s, t in zip(sc["scenes"], tm["scenes"]):
         s = {**s, **t}
@@ -442,7 +483,7 @@ def run(item):
             speaking = tl < s.get("speech", dur) and s.get("speaker") in cast
             img = Image.new("RGB", (W, H))
             d = ImageDraw.Draw(img)
-            draw_bg(d, th, z, dx, scroll)
+            arenas.draw(d, arena, W, H, GROUND_Y, dx, t)
             gy = GROUND_Y + dy
             for i, ch in enumerate(s["chars"]):
                 info = cast[ch["id"]]
@@ -451,15 +492,34 @@ def run(item):
                 cx = CX + (SLOTS_X[n][i] - CX) * z + dx
                 k = BASE_SCALE[n] * z
                 pose = pose_at(ch["pose"], t)
+                left = n == 1 or SLOTS_X[n][i] <= CX
+                if not left:
+                    pose = mirror(pose)
+                toward = 1 if left else -1
+                burst = max(0.0, 1 - tl / 0.35)
+                if ch["pose"] in ATTACKS:
+                    cx += toward * 90 * k * ease(tl / 0.12)
+                elif ch["pose"] in ("hit", "down"):
+                    cx -= toward * 80 * k * ease(tl / 0.2)
+                lift = 130 * k * math.sin(math.pi * min(1.0, tl / max(dur, 0.01))) if ch["pose"] == "jump" else 0
                 pc = prev_by_id.get(ch["id"])
                 if pc is not None:
-                    pose = blend(pose_at(pc["pose"], s["start"]), pose, ease(tl / 0.22))
+                    was = pose_at(pc["pose"], s["start"])
+                    pose = blend(was if left else mirror(was), pose, ease(tl / 0.1))
                 elif prev is not None:
                     k *= 0.6 + 0.4 * ease(tl / 0.25)  # new character pops in
                 emo = ch.get("emotion", "neutral")
-                col = ac if emo in ("shock", "angry") and tl < 0.9 else stroke
+                col = ac
+                if ch["id"] == "black":
+                    col, glow = (0, 0, 0), ac
                 talk = speaking and s["speaker"] == ch["id"]
-                T, hc, r = draw_char(d, pose, cx, gy, k, col, glow, th, emo, t, info["acc"], ac, talk)
+                T, hc, r = draw_char(d, pose, cx, gy - lift, k, col, glow, th, emo, t, info["acc"], ac, talk)
+                if ch["pose"] == "slash":
+                    hx, hy = T(pose["hand_r"])
+                    tline(d, (hx, hy), (hx + toward * 190 * k, hy - 130 * k), max(4, int(10 * k)), stroke)
+                if ch["pose"] in ATTACKS and burst:
+                    bx, by = T(pose["foot_r" if ch["pose"] == "kick" else "hand_r"])
+                    impact(d, bx, by, tl, k, hexc(pal["accent"]))
                 if ch.get("prop"):
                     if ch["prop"] in ("question", "exclaim", "bulb", "heart"):
                         anchor = (hc[0] + 1.9 * r, hc[1] - 0.5 * r)   # beside the head, never over the title

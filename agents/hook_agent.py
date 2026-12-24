@@ -4,28 +4,29 @@ import sys
 from .common import channel_cfg, jload, jsave, log, workdir
 from .llm import generate_json
 
-POSES = ["idle", "point", "shock", "think", "shrug", "celebrate", "sad", "wave", "facepalm", "run"]
+POSES = ["idle", "point", "shock", "think", "shrug", "celebrate", "sad", "wave", "facepalm", "run",
+         "punch", "kick", "slash", "block", "jump", "hit", "down"]
 EMOTIONS = ["neutral", "happy", "sad", "shock", "angry", "think"]
 PROPS = ["money", "phone", "clock", "question", "exclaim", "bulb", "heart", "chart_up", "chart_down"]
 
-SYSTEM = ("You write scroll-stopping openers for FUNNY animated stickman comedy Shorts. "
+SYSTEM = ("You write scroll-stopping openers for animated stickman FIGHT Shorts. "
           "Return ONLY valid JSON.")
 
 
 def run(item):
     cfg = channel_cfg()
-    prompt = f"""Skit idea: {item['topic']}
+    prompt = f"""Fight idea: {item['topic']}
 Premise: {item['angle']}
 Target emotion: {item['emotion']}
 Audience/language: {cfg.get('audience')} / {cfg.get('language')}
 Channel style: {cfg.get('niche')}
 
-Write 3 opening lines for a FUNNY stickman skit, each spoken in 1.5-2.5 seconds (MAX 8 words).
+Write 3 opening lines for a stickman fight scene, each spoken in 1.5-2.5 seconds (MAX 8 words).
 They must be spoken BY a character (a complaint, a confession, an absurd statement, a relatable thought),
-not a narrator announcing a fact. Use a different trigger for each: relatable confession, absurd escalation,
-pattern interrupt, or a 'you know that moment when' setup.
+not a narrator announcing a fact. Use a different trigger for each: challenge, threat,
+shock reveal, or mid-battle interrupt.
 It must read as the START of a sentence that the last line of the skit can flow back into (loop-friendly).
-Score each 1-10 on stop-scroll power AND funniness (be critical, avoid ties).
+Score each 1-10 on stop-scroll power AND tension (be critical, avoid ties).
 Frame-1 visual direction is for the main character on screen.
 
 Output: {{"hooks": [{{"text": str, "trigger": str, "score": number,

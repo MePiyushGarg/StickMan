@@ -10,6 +10,8 @@ import sys
 
 from .common import DATA, channel_cfg, jload, jsave, log, workdir
 from .hook_agent import EMOTIONS, POSES, PROPS
+from .arenas import ARENAS
+from .fighters import FIGHTERS, is_original
 from .llm import generate_json
 
 CAMERAS = ["zoom_in", "zoom_out", "shake", "pan", "static"]
@@ -19,16 +21,18 @@ ACCESSORIES = ["none", "glasses", "cap", "tie", "hair", "tophat"]
 VOICES = ["hero", "male_deep", "male_young", "female", "female_young", "old_man"]
 WPS = 2.7  # provisional words per second; the voice agent replaces this with real timings
 
-SYSTEM = ("You are a comedy writer for viral animated stickman Shorts: sharp, relatable, escalating, "
-          "with a real punchline. Return ONLY valid JSON.")
+SYSTEM = ("You are a fight choreographer and writer for animated stickman Shorts: tense, clear, escalating, "
+          "with a real twist. Return ONLY valid JSON.")
 
 
 def validate(sc):
     errs = []
     scenes = sc.get("scenes", [])
     words = sum(len(s["narration"].split()) for s in scenes)
-    if not 90 <= words <= 125:
-        errs.append(f"word count {words} (need 90-125)")
+    if not 65 <= words <= 100:
+        errs.append(f"word count {words} (need 65-100)")
+    if not is_original(str(sc)):
+        errs.append("uses an existing franchise or character name - keep it 100% original")
     if not 12 <= len(scenes) <= 22:
         errs.append(f"{len(scenes)} scenes (need 12-22, one beat per 2-3 seconds)")
     if scenes and scenes[-1]["narration"].strip().endswith((".", "!", "?")):
@@ -49,13 +53,10 @@ def normalise(sc, hook):
     cast[0]["id"] = "hero"
     cast[0]["voice"] = "hero"
     for c in cast[1:]:
-        c["id"] = "".join(ch for ch in c["id"].lower() if ch.isalnum()) or "friend"
-        if c["id"] == "hero":
-            c["id"] = "friend"
-        c["accessory"] = c.get("accessory") if c.get("accessory") in ACCESSORIES else "glasses"
-        c["voice"] = c.get("voice") if c.get("voice") in VOICES[1:] else "male_young"
+        c["id"] = c["id"].lower() if c["id"].lower() in ("blue", "green", "black") else "blue"
     for c in cast:
-        c["name"] = (c.get("name") or c["id"]).upper()[:10]
+        f = FIGHTERS[c["id"]]
+        c.update(name=f["name"], voice=f["voice"], accessory=f["accessory"])
     sc["cast"] = cast
     ids = {c["id"] for c in cast}
     for s in sc["scenes"]:
@@ -112,19 +113,17 @@ def run(item):
     hook = jload(workdir(item["id"]) / "hook.json")["winner"]
     feedback, sc, errs = "", None, []
     for attempt in range(3):
-        prompt = f"""Skit idea: {item['topic']}
+        prompt = f"""Fight idea: {item['topic']}
 Premise: {item['angle']} | Target emotion: {item['emotion']}
 Audience/language: {cfg.get('audience')} / {cfg.get('language')} | Style: {cfg.get('niche')}
 Opening line (scene 1, spoken by the hero, must begin with exactly this): "{hook['text']}"
 
-Write a FUNNY 35-50 second stickman comedy skit, 90-125 words TOTAL, all spoken as dialogue/monologue by characters.
-COMEDY RULES: relatable setup in 2 beats -> escalate absurdly -> a clear punchline in the second-to-last scene.
-Specific, visual, surprising. No facts, no lecture, no narrator voice. Jokes must work in English for a global audience.
-CAST: 1 to 3 characters.
-- cast[0] is the hero (id "hero"), the channel's recurring stickman. Use extra characters (friend, boss, mom, cat-owner...)
-  ONLY if the joke needs a second voice; solo monologues are fine.
-- Each extra character: id (one lowercase word), name (<=8 letters), accessory in {ACCESSORIES}, voice in {VOICES[1:]}.
-SCENES: 12-22 scenes of ~4-9 words, a new visual beat every 2-3 seconds. Each scene has one "speaker" (a cast id) and a
+Write a 25-45 second stickman FIGHT scene, 65-100 words TOTAL, all short spoken lines from the fighters.
+STRUCTURE: threat in scene 1 -> exchange of blows -> the hero is nearly beaten -> surprise comeback or twist.
+ORIGINALITY: your own fighters, moves and world. Never name or copy any movie, anime or game, character, move or quote.
+FIXED CAST (use 2 or 3, ids exactly as given): {FIGHTERS}
+cast[0] is always "hero" (RED). Attackers use punch/kick/slash and their target uses hit/block/down in the same scene.
+SCENES: 12-22 scenes of ~3-7 words, a new visual beat every 2-3 seconds. Each scene has one "speaker" (a cast id) and a
 "chars" list of EVERY character visible in that scene (1-3, must include the speaker) with pose in {POSES},
 emotion in {EMOTIONS}, prop in {PROPS} or null. Non-speakers should react (shock, facepalm, think...).
 SEAMLESS LOOP: the final scene must END WITHOUT terminal punctuation, an unfinished clause that grammatically flows
@@ -132,9 +131,9 @@ into the opening line when the video restarts. Final scene is spoken by the hero
 camera in {CAMERAS} ('shake' on punchlines); overlay_text = a SHORT title shown above the characters (<=4 words,
 like "3 AM THOUGHTS" or "THE NEXT DAY"), use it on at most 5 scenes, otherwise "";
 sfx in {SFX} or null (use vine_boom/ding/pop on punchlines).
-"mood" from {MOODS}. Also "working_title".
+"mood" from {MOODS}. "arena" from {ARENAS}, matching the story. Also "working_title".
 {feedback}
-Output: {{"working_title": str, "mood": str,
+Output: {{"working_title": str, "mood": str, "arena": str,
  "cast": [{{"id": "hero", "name": str, "accessory": str, "voice": "hero"}}, ...],
  "scenes": [{{"speaker": str, "narration": str, "chars": [{{"id": str, "pose": str, "emotion": str, "prop": str|null}}],
               "camera": str, "overlay_text": str, "sfx": str|null}}]}}"""

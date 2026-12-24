@@ -69,8 +69,8 @@ def calibrate():
     ps = posting()
     tz = local_tz()
     today = dt.datetime.now(tz).date()
-    first = ps.get("first_publish_date")
-    if not first or (today - dt.date.fromisoformat(first)).days < 7:
+    first = ps.get("experiment_start") or ps.get("first_publish_date")
+    if not first or (today - dt.date.fromisoformat(first)).days < 28:
         ps["phase"] = "A"
         ps["updated_at"] = iso_z(now_utc())
         jsave(CONFIG / "posting_schedule.json", ps)

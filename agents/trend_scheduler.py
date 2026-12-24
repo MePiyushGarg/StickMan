@@ -10,6 +10,7 @@ import requests
 
 from .common import (CONFIG, DATA, channel_cfg, iso_z, jload, jsave, local_tz, log, posting,
                      slugify)
+from .fighters import is_original
 from .llm import generate_json
 
 EMOTIONS = ["humor", "relatability", "shock", "curiosity"]
@@ -78,28 +79,23 @@ def is_dup(topic, known):
 
 
 # ---------- planning ----------
-SYSTEM = ("You are a head writer for a viral FUNNY stickman comedy Shorts channel. "
+SYSTEM = ("You are a head writer for an original stickman FIGHT Shorts channel. "
           "Return ONLY valid JSON.")
 
 
 def ask_topics(cfg, trends, n, avoid):
     prompt = f"""Niche: {cfg.get('niche')}
 Audience: {cfg.get('audience')} | Language: {cfg.get('language')}
+TRENDING SIGNALS (use only the THEMES and fight styles, never names, characters or scenes):
+YouTube: {trends['yt']}
+Google: {trends['gt']}
+Reddit: {trends['reddit']}
+Already used, never repeat: {avoid[-200:]}
 
-TRENDING SIGNALS (last 7 days)
-YouTube stickman Shorts by views/hour: {trends['yt']}
-Google Trends: {trends['gt']}
-Reddit hot: {trends['reddit']}
-
-Already used or planned topics - NEVER repeat or closely paraphrase: {avoid[-200:]}
-
-Create {n} NEW FUNNY skit ideas for a 35-50 second animated stickman comedy Short (NOT facts, NOT explainers).
-Each idea is a comedic SCENARIO with a premise and a built-in punchline: relatable everyday situations, awkward
-conversations (up to 3 characters: the hero plus e.g. a friend, boss, mom), 3 AM overthinking, tech/money/dating/work
-absurdity, 'expectation vs reality'. Use trending topics only as a comedic hook when they fit.
-Spread emotions: mostly humor and relatability, some shock, a little curiosity: {EMOTIONS}.
-Each idea: {{"topic": short funny skit title, "angle": one-sentence premise INCLUDING the joke/twist,
- "emotion": one of {EMOTIONS}, "keywords": 4-6 SEO keywords (e.g. funny, relatable, comedy), "seo_cluster": 2-3 word cluster}}
+Create {n} ORIGINAL fight-scene ideas, IN ORDER, forming one week-long rivalry between RED (brawler), BLUE
+(swordsman), GREEN (trickster) and BLACK (rival). 3 per day, the last one is the weekly showdown.
+Each: {{"topic": short title, "angle": one-sentence premise with the twist, "emotion": one of {EMOTIONS},
+ "keywords": 4-6 SEO keywords, "seo_cluster": 2-3 words}}
 Output: {{"items": [...]}}"""
     return generate_json(SYSTEM, prompt, temperature=0.9).get("items", [])
 
@@ -116,7 +112,7 @@ def main():
     ps = posting()
     tz = local_tz()
     slots = ps["slots"]
-    need = 7 * len(slots)
+    need = 6 * len(slots)   # Monday-Saturday; Sunday is the long video only
 
     led = ledger()
     known = [t["topic"] for t in led["topics"]]
@@ -131,7 +127,7 @@ def main():
         for it in raw:
             if it.get("emotion") not in EMOTIONS:
                 it["emotion"] = EMOTIONS[len(chosen) % 4]
-            if it.get("topic") and not is_dup(it["topic"], known + [c["topic"] for c in chosen]):
+            if it.get("topic") and is_original(str(it)) and not is_dup(it["topic"], known + [c["topic"] for c in chosen]):
                 chosen.append(it)
         if len(chosen) >= need:
             break
@@ -141,12 +137,17 @@ def main():
 
     start = plan_start_date(tz)
     items, k = [], 0
-    for d in range(7):
-        day = start + dt.timedelta(days=d)
+    # test a different hour offset each week of the first month, so there is something to compare
+    exp = dt.date.fromisoformat(ps.get("experiment_start", start.isoformat()))
+    week = (start - exp).days // 7
+    shift = [0, 1, -1, 2][week] if 0 <= week < 4 else 0
+    days = [start + dt.timedelta(days=d) for d in range(7)]
+    for day in (d for d in days if d.weekday() != 6):
         for s in slots:
             if k >= len(chosen):
                 break
             h, m = map(int, s["local_time"].split(":"))
+            h = (h + shift) % 24
             local = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
             c = chosen[k]
             k += 1
@@ -154,7 +155,7 @@ def main():
                 "id": f"{day.isoformat()}-s{s['slot']}-{slugify(c['topic'], 28)}",
                 "date": day.isoformat(),
                 "slot": s["slot"],
-                "local_time": s["local_time"],
+                "local_time": f"{h:02d}:{m:02d}",
                 "publish_at": iso_z(local),
                 "topic": c["topic"],
                 "angle": c.get("angle", ""),
