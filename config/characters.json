@@ -1,0 +1,33 @@
+{
+  "series_title": "RIFTBOUND: THE MOTION WARS",
+  "world": "A floating city where kinetic energy can be shaped into temporary abilities.",
+  "characters": [
+    {
+      "name": "Kairo",
+      "role": "disciplined protagonist",
+      "design": "slim charcoal stick figure, cyan forearm bands, small angular head crest",
+      "ability": "Pulse Step: short controlled bursts of speed",
+      "personality": "focused, protective, learns through restraint"
+    },
+    {
+      "name": "Vexa",
+      "role": "rival strategist",
+      "design": "white stick figure, magenta shoulder markings, long scarf-like energy ribbon",
+      "ability": "Vector Shift: redirects momentum",
+      "personality": "clever, competitive, secretly principled"
+    },
+    {
+      "name": "Bront",
+      "role": "heavy guardian",
+      "design": "dark graphite broad-frame stick figure, amber chest emblem",
+      "ability": "Anchor Field: absorbs and releases impact",
+      "personality": "quiet, patient, difficult to move"
+    }
+  ],
+  "continuity_rules": [
+    "Keep each character's silhouette, colors, abilities and personality consistent.",
+    "Every episode must have a clear conflict, escalation, turning point and resolution or cliffhanger.",
+    "Do not reproduce existing creators' characters, signature scenes or exact choreography.",
+    "Combat is stylized fantasy action with no gore."
+  ]
+}

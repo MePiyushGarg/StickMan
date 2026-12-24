@@ -1,0 +1,22 @@
+{
+  "channel_name": "thestickriot",
+  "publish_status": "public",
+  "shorts_per_day": 2,
+  "shorts_duration_seconds": 42,
+  "long_duration_seconds": 240,
+  "long_video_day": "Sunday",
+  "language": "English",
+  "category_id": "\u52a8\u753b",
+  "youtube_category_id": "24",
+  "made_for_kids": false,
+  "allow_public_upload_env": "ALLOW_PUBLIC_UPLOAD",
+  "default_tags": [
+    "stick animation",
+    "original animation",
+    "stick figure fight",
+    "action story"
+  ],
+  "visual_style": "clean 2D stick-figure action animation, cinematic staging, bold readable silhouettes, expressive motion, original designs",
+  "animation_engine": "Blender",
+  "visual_quality": "anime-inspired original 2D/3D hybrid"
+}
