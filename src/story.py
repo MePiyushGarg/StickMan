@@ -1,9 +1,8 @@
-
 import json
 import os
 import requests
 
-from config import read_json
+from .config import read_json
 
 
 def generate_story(kind: str) -> dict:
