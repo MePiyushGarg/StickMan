@@ -9,7 +9,7 @@ A GitHub Actions project for producing original anime-inspired stick-figure acti
 - Series: `RIFTBOUND: THE MOTION WARS`
 
 ## What v2 implements
-1. OpenAI creates a structured original script, scene plan, captions and English narration.
+1. Gemini creates a structured original script, scene plan and scene captions.
 2. `blender/animate.py` builds a Blender scene with reusable character rigs, consistent colors/silhouettes, camera motion, anime-inspired lighting and scene-by-scene keyframes.
 3. `src/voice.py` optionally generates narration using ElevenLabs when credentials are configured.
 4. `src/audio.py` creates an original synthetic ambient audio bed and mixes optional English narration with FFmpeg.
@@ -24,7 +24,7 @@ The Blender pipeline is a functional procedural 2D/3D hybrid starter with styliz
 - Python 3.11+
 - Blender 4.x
 - FFmpeg
-- OpenAI API key
+- Gemini API key
 - Google Cloud project with YouTube Data API v3 enabled
 - YouTube OAuth token with `youtube.upload` scope
 - Optional ElevenLabs API key and voice ID for English voiceover
@@ -40,7 +40,7 @@ pip install -r requirements.txt
 Install Blender and FFmpeg and ensure `blender` and `ffmpeg` are on PATH.
 
 Copy `.env.example` to `.env` and set:
-- `OPENAI_API_KEY`
+- `GEMINI_API_KEY`
 - `YOUTUBE_CLIENT_SECRETS_JSON` for initial OAuth
 - `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` (optional)
 - `ALLOW_PUBLIC_UPLOAD=false` until the first private test is reviewed
@@ -77,12 +77,12 @@ ALLOW_PUBLIC_UPLOAD=true python -m src.pipeline --kind short --publish public
 Repository → Settings → Secrets and variables → Actions.
 
 Secrets:
-- `OPENAI_API_KEY`
+- `GEMINI_API_KEY`
 - `YOUTUBE_TOKEN_JSON`
 - `ELEVENLABS_API_KEY` (optional)
 
 Variables:
-- `OPENAI_MODEL` (e.g. `gpt-4.1-mini`)
+- `GEMINI_MODEL` (e.g. `gemini-3.5-flash-lite`)
 - `ELEVENLABS_VOICE_ID` (optional)
 - `ALLOW_PUBLIC_UPLOAD` — set to `false` for testing, then `true` after approval
 
@@ -117,7 +117,7 @@ The project is configured for public publishing, but the `ALLOW_PUBLIC_UPLOAD` s
 Do not publish automatically until the OAuth channel, metadata, audio levels, video framing, rights and content suitability have been tested. The workflow does not guarantee exact cron execution time.
 
 ## Cost and operational notes
-- OpenAI and ElevenLabs usage is separately billed.
+- Gemini and ElevenLabs usage may be separately billed.
 - Blender rendering can be CPU-intensive; GitHub-hosted runner time limits may make longer episodes slow or unreliable.
 - For consistent long-form production, consider a self-hosted runner with Blender installed or a dedicated render worker.
 - GitHub scheduled jobs can be delayed and may be disabled for inactive repositories.

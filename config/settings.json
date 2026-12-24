@@ -1,6 +1,6 @@
 {
   "channel_name": "thestickriot",
-  "publish_status": "public",
+  "publish_status": "private",
   "shorts_per_day": 2,
   "shorts_duration_seconds": 42,
   "long_duration_seconds": 240,

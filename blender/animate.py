@@ -5,13 +5,15 @@ def args_after_dashes():
     return sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 
 args = args_after_dashes()
-if len(args) < 3:
-    raise SystemExit("Usage: blender -b --python animate.py -- STORY_JSON OUTPUT_MP4 short|long")
-story_path, output_path, kind = args[:3]
+if len(args) < 4:
+    raise SystemExit("Usage: blender -b --python animate.py -- STORY_JSON OUTPUT_MP4 FRAME_DIRECTORY short|long")
+story_path, output_path, frame_dir, kind = args[:4]
 story = json.load(open(story_path, encoding="utf-8"))
 short = kind == "short"
-W, H = (1080, 1920) if short else (1920, 1080)
-FPS = 30
+default_width, default_height = (1080, 1920) if short else (1920, 1080)
+W = int(os.getenv("VIDEO_WIDTH", str(default_width)))
+H = int(os.getenv("VIDEO_HEIGHT", str(default_height)))
+FPS = int(os.getenv("FPS", "30"))
 
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
@@ -29,11 +31,10 @@ else:
 scene.render.resolution_x, scene.render.resolution_y = W, H
 scene.render.resolution_percentage = 100
 scene.render.fps = FPS
-scene.render.image_settings.file_format = "FFMPEG"
-scene.render.ffmpeg.format = "MPEG4"
-scene.render.ffmpeg.codec = "H264"
-scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
-scene.render.filepath = os.path.abspath(output_path)
+scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGB"
+os.makedirs(frame_dir, exist_ok=True)
+scene.render.filepath = os.path.join(os.path.abspath(frame_dir), "frame_")
 scene.world.color = (0.006, 0.009, 0.025)
 
 def emission(name, color, strength=1.0):
@@ -209,7 +210,7 @@ for idx, item in enumerate(story.get("scenes",[])):
 
 scene.frame_start=1
 scene.frame_end=max(2,cursor)
-scene.render.filepath=os.path.abspath(output_path)
+scene.render.filepath=os.path.join(os.path.abspath(frame_dir), "frame_")
 scene.view_settings.view_transform="Standard"
 scene.view_settings.look="Medium High Contrast"
 scene.view_settings.exposure=0
@@ -224,4 +225,4 @@ light.data.size=12
 blend_path=os.path.splitext(os.path.abspath(output_path))[0]+".blend"
 bpy.ops.wm.save_as_mainfile(filepath=blend_path)
 bpy.ops.render.render(animation=True)
-print("BLENDER_RENDER_COMPLETE", output_path)
+print("BLENDER_RENDER_COMPLETE", frame_dir)

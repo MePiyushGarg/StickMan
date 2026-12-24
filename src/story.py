@@ -1,6 +1,6 @@
 """Story generation for StickMan / The Stick Riot.
 
-Uses the free Gemini API when available. If Gemini is unavailable, returns a
+Uses the Gemini API when available. If Gemini is unavailable, returns a
 complete locally generated story so a temporary API outage does not stop a build.
 Requires only the existing `requests` dependency.
 """
