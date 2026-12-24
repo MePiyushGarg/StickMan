@@ -1,0 +1,15 @@
+.env
+.venv/
+pycache/
+*.pyc
+output/*
+!output/.gitkeep
+tokens/
+client_secret*.json
+*.mp4
+*.wav
+*.mp3
+*.png
+*.jpg
+
+*.blend
