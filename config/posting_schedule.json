@@ -1,16 +1,16 @@
 {
   "timezone": "Asia/Kolkata",
-  "phase": "B",
+  "phase": "A",
   "first_publish_date": "2026-12-08",
   "lead_minutes": 30,
   "slots": [
     {
       "slot": 1,
-      "local_time": "08:30"
+      "local_time": "09:00"
     },
     {
       "slot": 2,
-      "local_time": "13:30"
+      "local_time": "14:00"
     },
     {
       "slot": 3,
@@ -94,5 +94,6 @@
         }
       ]
     }
-  ]
+  ],
+  "experiment_start": "2026-12-28"
 }
