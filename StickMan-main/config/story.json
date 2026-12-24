@@ -1,0 +1,28 @@
+{
+  "title": "Stick Riot: Rise From Defeat",
+  "season": 1,
+  "premise": "RIOT battles living stickman incarnations of human weaknesses — Procrastination, Ego, Distraction, Overthinking, Fear, and more. Every day he fights hard, loses the round, reads what beat him, and unlocks a real-life mindset move so he comes back stronger for Sunday's rematch.",
+  "hero": {
+    "name": "RIOT",
+    "hex_color": "#FFE600",
+    "record": {
+      "wins": 0,
+      "losses": 0
+    },
+    "level": 1,
+    "xp": 0,
+    "aura_tier": 1,
+    "weapon_unlocked": null,
+    "unlocked_moves": [],
+    "learned_from": [],
+    "defeated_rivals": []
+  },
+  "active_arc": {
+    "season": 1,
+    "name": "Season 1: The Mirror of Weakness",
+    "current_rival_id": "procrastination",
+    "rematch_target_id": "ego",
+    "episodes_completed": 0,
+    "rematch_ready_on_sunday": false
+  }
+}
