@@ -18,7 +18,7 @@ def main():
     out=ROOT/"output"; out.mkdir(exist_ok=True)
     raw=out/f"{args.kind}_story.json"
     raw.write_text(json.dumps(story,ensure_ascii=False,indent=2),encoding="utf-8")
-    rendered=render_video(story,args.kind)
+    rendered=render_video(story,args.kind,preview=args.dry_run)
     voice=create_voiceover(story,out/f"{args.kind}_voice.mp3")
     final=out/f"{args.kind}_final.mp4"
     mix_audio(rendered,voice,final)

@@ -53,7 +53,9 @@ python -m src.youtube_auth
 
 Store the resulting `tokens/youtube_token.json` as the GitHub Actions secret `YOUTUBE_TOKEN_JSON`.
 
-Render without upload:
+Render a reduced-resolution preview without uploading. Dry runs use 540x960 at
+15 fps for Shorts, or 960x540 at 15 fps for long videos; use a normal run for
+full-resolution output.
 
 ```bash
 python -m src.pipeline --kind short --dry-run

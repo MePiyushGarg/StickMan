@@ -1,10 +1,11 @@
 import json
+import os
 import subprocess
 import tempfile
 from pathlib import Path
 from .config import ROOT, setting
 
-def render_video(story: dict, kind: str) -> Path:
+def render_video(story: dict, kind: str, preview: bool = False) -> Path:
     """Render animated scenes using Blender background mode."""
     output_dir=ROOT/"output"
     output_dir.mkdir(exist_ok=True)
@@ -15,10 +16,20 @@ def render_video(story: dict, kind: str) -> Path:
     blender=setting("BLENDER_BIN","blender")
     ffmpeg=setting("FFMPEG_BIN","ffmpeg")
     fps=setting("FPS","30")
+    env=os.environ.copy()
+    if preview:
+        width,height=(540,960) if kind=="short" else (960,540)
+        fps="15"
+        env.update({
+            "VIDEO_WIDTH":str(width),
+            "VIDEO_HEIGHT":str(height),
+            "FPS":fps,
+        })
+        print(f"Rendering preview at {width}x{height}, {fps} fps.")
     script=ROOT/"blender"/"animate.py"
     with tempfile.TemporaryDirectory(prefix="stickman-frames-") as frame_dir:
         cmd=[blender,"-b","--python",str(script),"--",str(story_file),str(final),frame_dir,kind]
-        subprocess.run(cmd,check=True)
+        subprocess.run(cmd,check=True,env=env)
         ffmpeg_cmd=[
             ffmpeg,"-y","-framerate",fps,"-start_number","1",
             "-i",str(Path(frame_dir)/"frame_%04d.png"),
