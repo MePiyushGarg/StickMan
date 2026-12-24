@@ -48,6 +48,10 @@ jobs:
           python -m agents.peak_time_optimizer --snapshot
           python -m agents.peak_time_optimizer --calibrate
 
+      - name: Design new fight arenas
+        continue-on-error: true
+        run: python -m agents.arena_designer
+
       - name: 3. Research trends and build the 21-Short calendar
         run: python -m agents.trend_scheduler
 
