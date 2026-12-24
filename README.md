@@ -124,6 +124,7 @@ Do not publish automatically until the OAuth channel, metadata, audio levels, vi
 
 ## Troubleshooting
 - `blender: command not found`: install Blender or set `BLENDER_BIN`.
+- `Couldn't open libEGL.so.1`: install the `libegl1` runtime package.
 - `ffmpeg: command not found`: install FFmpeg or set `FFMPEG_BIN`.
 - `invalid_grant`: repeat YouTube OAuth and replace `YOUTUBE_TOKEN_JSON`.
 - `quotaExceeded`: wait for YouTube quota reset or request a quota review.

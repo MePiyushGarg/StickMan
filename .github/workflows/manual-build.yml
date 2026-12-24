@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg blender
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg blender libegl1
       - run: pip install -r requirements.txt
       - name: Run pipeline
         shell: bash
