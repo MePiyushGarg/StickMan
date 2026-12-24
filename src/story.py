@@ -1,6 +1,7 @@
 import json
 import os
 import requests
+import time
 
 from .config import read_json
 
@@ -98,7 +99,39 @@ Rules:
         }
     }
 
-    response = requests.post(url, json=payload, timeout=(20, 300))
+    
+response = None
+
+for attempt in range(5):
+    try:
+        response = requests.post(
+            url,
+            json=payload,
+            timeout=(20, 300)
+        )
+
+        if response.status_code not in (408, 429, 500, 502, 503, 504):
+            break
+
+        if attempt < 4:
+            wait = 2 ** (attempt + 1)
+            print(
+                f"Gemini temporarily unavailable. "
+                f"Retrying in {wait} seconds..."
+            )
+            time.sleep(wait)
+
+    except (
+        requests.exceptions.Timeout,
+        requests.exceptions.ConnectionError
+    ):
+        if attempt == 4:
+            raise
+
+        wait = 2 ** (attempt + 1)
+        print(f"Connection issue. Retrying in {wait} seconds...")
+        time.sleep(wait)
+
 
     if response.status_code != 200:
         raise RuntimeError(
