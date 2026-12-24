@@ -57,12 +57,13 @@ jobs:
       - name: Run the 7-agent pipeline
         run: python run_pipeline.py
 
-      - name: Upload QA reports on failure
-        if: failure()
+      - name: Save video and QA reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-and-logs
+          name: video-and-logs
           path: |
+            work/*/final.mp4
             work/*/qa.json
             work/*/ffmpeg_visual.log
             data/errors.log
