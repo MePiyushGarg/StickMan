@@ -83,12 +83,12 @@ Rules:
 - Return only the requested JSON object.
 """
 
-    url = (
+url = (
         f"https://generativelanguage.googleapis.com/v1beta/"
         f"models/{model}:generateContent?key={api_key}"
     )
 
-    payload = {
+payload = {
         "contents": [
             {"parts": [{"text": prompt}]}
         ],
