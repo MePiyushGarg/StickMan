@@ -20,6 +20,7 @@ GAP = 0.10  # seconds of air between lines
 
 # voice tag -> (edge voice, rate, pitch, elevenlabs voice id)
 VOICE_MAP = {
+    "monster":      ("en-US-EricNeural", "-8%", "-14Hz", "TxGEqnHWrfWFTfGW9XjX"),
     "male_deep":    ("en-US-ChristopherNeural", "+4%", "-6Hz", "TxGEqnHWrfWFTfGW9XjX"),
     "male_young":   ("en-US-GuyNeural", "+10%", "+0Hz", "ErXwobaYiN019PkySvjV"),
     "female":       ("en-US-JennyNeural", "+8%", "+0Hz", "21m00Tcm4TlvDq8ikWAM"),

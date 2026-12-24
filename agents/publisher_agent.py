@@ -70,6 +70,8 @@ def run_agent(item):
     wd = workdir(item["id"])
     script = jload(wd / "script.json")
     meta = build_meta(item, script)
+    if isinstance(item.get("episode"), int):
+        meta["title"] = f"Ep {item['episode']}: {meta['title']}"[:99]
     jsave(wd / "metadata.json", meta)
     if os.getenv("DRY_RUN"):
         log("DRY_RUN: skipping upload;", meta["title"])

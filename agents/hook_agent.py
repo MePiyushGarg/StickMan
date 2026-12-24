@@ -5,7 +5,7 @@ from .common import channel_cfg, jload, jsave, log, workdir
 from .llm import generate_json
 
 POSES = ["idle", "point", "shock", "think", "shrug", "celebrate", "sad", "wave", "facepalm", "run",
-         "punch", "kick", "slash", "block", "jump", "hit", "down"]
+         "punch", "kick", "slash", "block", "jump", "hit", "down", "power", "blast"]
 EMOTIONS = ["neutral", "happy", "sad", "shock", "angry", "think"]
 PROPS = ["money", "phone", "clock", "question", "exclaim", "bulb", "heart", "chart_up", "chart_down"]
 

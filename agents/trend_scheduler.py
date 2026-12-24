@@ -10,7 +10,7 @@ import requests
 
 from .common import (CONFIG, DATA, channel_cfg, iso_z, jload, jsave, local_tz, log, posting,
                      slugify)
-from .fighters import is_original
+from .fighters import FIGHTERS, is_original
 from .llm import generate_json
 
 EMOTIONS = ["humor", "relatability", "shock", "curiosity"]
@@ -79,25 +79,36 @@ def is_dup(topic, known):
 
 
 # ---------- planning ----------
-SYSTEM = ("You are a head writer for an original stickman FIGHT Shorts channel. "
+SYSTEM = ("You are a head writer for an never-ending original stickman adventure series. "
           "Return ONLY valid JSON.")
 
 
 def ask_topics(cfg, trends, n, avoid):
-    prompt = f"""Niche: {cfg.get('niche')}
-Audience: {cfg.get('audience')} | Language: {cfg.get('language')}
-TRENDING SIGNALS (use only the THEMES and fight styles, never names, characters or scenes):
-YouTube: {trends['yt']}
-Google: {trends['gt']}
-Reddit: {trends['reddit']}
-Already used, never repeat: {avoid[-200:]}
+    story = jload(CONFIG / "story.json", {})
+    past = jload(DATA / "story_log.json", [])
+    prompt = f"""SERIES: {story.get('title')}. {story.get('premise')}
+Opening arc (only if nothing has happened yet): {story.get('opening_arc')}
+CAST: {FIGHTERS}
+EPISODES SO FAR: {past[-40:] or 'none'}
+TRENDING THEMES (mood only, never names or scenes): {trends['yt']}
 
-Create {n} ORIGINAL fight-scene ideas, IN ORDER, forming one week-long rivalry between RED (brawler), BLUE
-(swordsman), GREEN (trickster) and BLACK (rival). 3 per day, the last one is the weekly showdown.
-Each: {{"topic": short title, "angle": one-sentence premise with the twist, "emotion": one of {EMOTIONS},
- "keywords": 4-6 SEO keywords, "seo_cluster": 2-3 words}}
+Write the next {n} episodes, IN ORDER, as one continuous story. Each follows directly from the one before and ends
+on a cliffhanger. Aren grows slowly: experience, levels, new skills, allies. Three episodes per day.
+Each: {{"topic": short title, "angle": 1-2 sentences of what happens and the cliffhanger,
+ "unlock": new skill or ally, or "", "emotion": one of {EMOTIONS}, "keywords": 4-6 words, "seo_cluster": 2-3 words}}
 Output: {{"items": [...]}}"""
     return generate_json(SYSTEM, prompt, temperature=0.9).get("items", [])
+
+
+def dungeon(items):
+    """Sunday-only high-risk mission that follows the week's last episode."""
+    prompt = f"""The week's episodes: {[(i['topic'], i['angle']) for i in items]}
+CAST: {FIGHTERS}
+Write a 6-part SUNDAY DUNGEON: a far more dangerous mission with traps, stronger monsters, a boss, real risk of
+losing, and one new power. Each part follows the one before.
+Each: {{"topic": short title, "angle": what happens, "unlock": "", "emotion": "shock"}}
+Output: {{"items": [...]}}"""
+    return generate_json(SYSTEM, prompt, temperature=0.9).get("items", [])[:6]
 
 
 def plan_start_date(tz):
@@ -168,7 +179,23 @@ def main():
                 "error": None,
             })
 
+    past = jload(DATA / "story_log.json", [])
+    first_ep = past[-1]["episode"] + 1 if past else 1
+    previous = past[-1]["summary"] if past else "This is the very first episode."
+    for n, (it, c) in enumerate(zip(items, chosen)):
+        it.update(episode=first_ep + n, unlock=c.get("unlock", ""), previous=previous)
+        previous = f"{it['topic']}: {it['angle']}"
+    boss = [{"id": f"{start.isoformat()}-dungeon{n}", "topic": c.get("topic", "Dungeon"), "angle": c.get("angle", ""),
+             "emotion": "shock", "unlock": c.get("unlock", ""), "episode": f"Sunday dungeon part {n}",
+             "previous": previous} for n, c in enumerate(dungeon(items), 1)]
+    for a, b in zip(boss, boss[1:]):
+        b["previous"] = f"{a['topic']}: {a['angle']}"
+    past += [{"episode": it["episode"], "summary": f"{it['topic']}: {it['angle']}"} for it in items]
+    if boss and items:
+        past[-1]["summary"] += " Then in the Sunday dungeon: " + " ".join(b["angle"] for b in boss)
+    jsave(DATA / "story_log.json", past[-200:])
     jsave(DATA / "weekly_schedule.json", {
+        "dungeon": boss,
         "week_start": start.isoformat(),
         "timezone": ps["timezone"],
         "generated_at": iso_z(dt.datetime.now(dt.timezone.utc)),

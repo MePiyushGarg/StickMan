@@ -127,6 +127,33 @@ POSES = {
               foot_r=(190, 260)),
 }
 ATTACKS = ("punch", "kick", "slash")
+POSES["power"] = P(head=(0, -300), elbow_l=(-120, -110), hand_l=(-150, -20), elbow_r=(120, -110), hand_r=(150, -20),
+                   knee_l=(-80, 125), foot_l=(-130, 260), knee_r=(80, 125), foot_r=(130, 260))
+POSES["blast"] = P(neck=(20, -205), head=(30, -285), elbow_r=(110, -180), hand_r=(200, -185), elbow_l=(40, -140),
+                   hand_l=(180, -160), foot_l=(-110, 260), knee_r=(75, 125), foot_r=(100, 260))
+
+
+def aura(d, x, gy, k, col, bg, t):
+    """Rising energy flames and a ground ring behind a powering-up fighter."""
+    for i in range(16):
+        ph = (t * 1.8 + i * 0.37) % 1.0
+        px, py = x + math.sin(i * 2.4) * 150 * k * (1 - ph * .4), gy - ph * 620 * k
+        d.line([(px, py), (px, py - 90 * k * (1 - ph))], fill=mix(bg, col, 1 - ph * .6), width=max(4, int(14 * k)))
+    r = (170 + 25 * math.sin(t * 18)) * k
+    d.ellipse([x - r, gy - r * .22, x + r, gy + r * .22], outline=col, width=max(4, int(10 * k)))
+
+
+def beam(d, x, y, toward, tl, k, col):
+    end = x + toward * min(W, 2600 * tl)
+    for width, c in ((110, mix((0, 0, 0), col, .6)), (70, col), (28, (255, 255, 255))):
+        tline(d, (x, y), (end, y), max(4, int(width * k * (1 + .12 * math.sin(tl * 70)))), c)
+
+
+def speed_lines(d, x, y, toward, k, col, fr):
+    r = random.Random(fr)
+    for _ in range(9):
+        sx, sy = x - toward * r.randint(90, 280) * k, y + r.randint(-260, 200) * k
+        d.line([(sx, sy), (sx - toward * r.randint(60, 190) * k, sy)], fill=col, width=max(3, int(6 * k)))
 
 
 def mirror(p):
@@ -513,7 +540,20 @@ def run(item):
                 if ch["id"] == "black":
                     col, glow = (0, 0, 0), ac
                 talk = speaking and s["speaker"] == ch["id"]
+                if ch["pose"] in ("power", "blast"):
+                    aura(d, cx, gy, k, ac, bg, t)
+                if ch["pose"] in ATTACKS and tl < 0.25:
+                    speed_lines(d, cx, gy - 260 * k, toward, k, stroke, fr)
                 T, hc, r = draw_char(d, pose, cx, gy - lift, k, col, glow, th, emo, t, info["acc"], ac, talk)
+                if ch["pose"] == "blast":
+                    bx, by = T(pose["hand_r"])
+                    beam(d, bx, by, toward, tl, k, ac)
+                if ch["pose"] == "slash" and tl < 0.3:
+                    ox, oy = T((40, -170))
+                    a0 = -75 if toward > 0 else 135
+                    for rad, c, wd_ in ((290, ac, 34), (265, (255, 255, 255), 12)):
+                        d.arc([ox - rad * k, oy - rad * k, ox + rad * k, oy + rad * k], a0, a0 + 120,
+                              fill=c, width=max(4, int(wd_ * k)))
                 if ch["pose"] == "slash":
                     hx, hy = T(pose["hand_r"])
                     tline(d, (hx, hy), (hx + toward * 190 * k, hy - 130 * k), max(4, int(10 * k)), stroke)
@@ -530,6 +570,9 @@ def run(item):
                 if n > 1 and info["name"]:
                     d.text((cx, gy + 52), info["name"], font=font(40, th["captions"].get("font")),
                            fill=ac if talk else mix(bg, stroke, 0.6), anchor="mm")
+            if tl < 0.07 and any(c["pose"] in ("blast", "hit") for c in s["chars"]):
+                img = Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), 0.45)  # impact flash
+                d = ImageDraw.Draw(img)
             title_col = hexc(pal["accent"])
             draw_title(d, s.get("overlay_text"), tl, th, title_col, bg)
             draw_caption(d, chunks, t, th)

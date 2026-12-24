@@ -3,7 +3,7 @@ import datetime as dt
 import os
 import shutil
 
-from . import audio_agent, composer_qa, motion_agent, publisher_agent, voice_agent
+from . import audio_agent, composer_qa, hook_agent, motion_agent, script_agent, publisher_agent, voice_agent
 from .common import DATA, iso_z, jload, jsave, local_tz, log, now_utc, posting, probe_duration, run as sh, workdir
 
 
@@ -31,6 +31,12 @@ def main():
             parts.append(render(it["id"], jload(p)))
     if len(parts) < 6:
         raise SystemExit(f"only {len(parts)} saved fights; need 6+ for a long video")
+    for boss in sched.get("dungeon", []):  # new Sunday-only scenes
+        try:
+            hook_agent.run(boss)
+            parts.append(render(boss["id"], script_agent.run(boss)))
+        except Exception as e:
+            log("dungeon part skipped:", str(e)[:200])
     wd = workdir("long-" + week)
     (wd / "list.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     final = wd / "final.mp4"
@@ -43,7 +49,7 @@ def main():
     when = max(dt.datetime(day.year, day.month, day.day, h, m, tzinfo=local_tz()),
                now_utc() + dt.timedelta(hours=1))
     n = (day.day - 1) // 7 + 1
-    meta = {"title": f"RED vs BLACK: The Full Week Battle ({day:%b} #{n})",
+    meta = {"title": f"Aren's Journey: Full Week + Sunday Dungeon ({day:%b} #{n})",
             "description": "This week's whole stickman rivalry, start to finish.\n\n#stickman #animation",
             "tags": ["stickman", "stickman fight", "animation"]}
     if os.getenv("DRY_RUN"):
