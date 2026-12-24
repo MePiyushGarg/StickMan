@@ -69,7 +69,7 @@ Create a completely original {kind} for a continuing animated action series.
 Target runtime: about {duration} seconds.
 Language: English.
 Series bible: {json.dumps(bible, ensure_ascii=False)}
-Visual style: {settings["visual_style"]}
+Visual style: {settings["visual_quality"]}
 
 Rules:
 - Create fresh choreography and story beats.
