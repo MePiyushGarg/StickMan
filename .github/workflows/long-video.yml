@@ -1,0 +1,37 @@
+name: Build and publish weekly long video
+on:
+  schedule:
+    # Sunday 11:00 IST = Sunday 05:30 UTC
+    - cron: "30 5 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: youtube-long
+  cancel-in-progress: false
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg blender
+      - run: pip install -r requirements.txt
+      - name: Generate and upload episode
+        run: python -m src.pipeline --kind long
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          BLENDER_BIN: blender
+          ALLOW_PUBLIC_UPLOAD: ${{ vars.ALLOW_PUBLIC_UPLOAD }}
+          VIDEO_WIDTH: "1920"
+          VIDEO_HEIGHT: "1080"
+          FPS: "30"

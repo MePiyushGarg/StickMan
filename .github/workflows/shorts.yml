@@ -1,0 +1,38 @@
+name: Build and publish two Shorts daily
+on:
+  schedule:
+    # 09:00 IST and 18:00 IST (GitHub cron is UTC)
+    - cron: "30 3 * * *"
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: youtube-shorts
+  cancel-in-progress: false
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg blender
+      - run: pip install -r requirements.txt
+      - name: Generate and upload Short
+        run: python -m src.pipeline --kind short
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          BLENDER_BIN: blender
+          ALLOW_PUBLIC_UPLOAD: ${{ vars.ALLOW_PUBLIC_UPLOAD }}
+          VIDEO_WIDTH: "1080"
+          VIDEO_HEIGHT: "1920"
+          FPS: "30"
