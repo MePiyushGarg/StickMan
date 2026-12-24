@@ -1,6 +1,0 @@
-work/
-pycache/
-*.pyc
-client_secret*.json
-.env
-*.tmp
