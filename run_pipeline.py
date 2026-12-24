@@ -65,6 +65,8 @@ def main():
                     vid = publisher_agent.run(live)
                     live["status"] = "scheduled" if vid else "pending"
                     live["video_id"], live["error"] = vid, None
+                    if vid:  # kept for the Sunday long video
+                        jsave(DATA / "scripts" / f"{live['id']}.json", jload(workdir(live["id"]) / "script.json"))
                     break
                 err = "QA failed: " + ", ".join(k for k, v in res["checks"].items() if not v["ok"])
                 log(f"{live['id']} {err} (attempt {attempt + 1}/{MAX_RETRIES + 1})")
