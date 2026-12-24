@@ -34,8 +34,12 @@ jobs:
           else
             python -m src.pipeline --kind "${{ inputs.kind }}"
           fi
+        
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           BLENDER_BIN: blender
           ALLOW_PUBLIC_UPLOAD: ${{ vars.ALLOW_PUBLIC_UPLOAD }}
+          
