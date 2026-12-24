@@ -1,0 +1,913 @@
+{
+  "dojo_monolith": {
+    "sky_top": [
+      22,
+      24,
+      30
+    ],
+    "sky_bottom": [
+      72,
+      76,
+      86
+    ],
+    "floor": [
+      28,
+      30,
+      36
+    ],
+    "weather": "ash",
+    "wireframe": true,
+    "cracks": true,
+    "layers": [
+      {
+        "kind": "orb",
+        "color": [
+          210,
+          212,
+          220
+        ],
+        "height": 0.34,
+        "count": 1,
+        "speed": 0
+      },
+      {
+        "kind": "mountains",
+        "color": [
+          50,
+          52,
+          60
+        ],
+        "height": 0.42,
+        "count": 5,
+        "speed": 0
+      },
+      {
+        "kind": "pillars",
+        "color": [
+          36,
+          38,
+          46
+        ],
+        "height": 0.58,
+        "count": 4,
+        "speed": 0
+      }
+    ]
+  },
+  "wireframe_void": {
+    "sky_top": [
+      14,
+      15,
+      20
+    ],
+    "sky_bottom": [
+      40,
+      44,
+      54
+    ],
+    "floor": [
+      20,
+      22,
+      28
+    ],
+    "weather": "sparks",
+    "wireframe": true,
+    "cracks": false,
+    "layers": [
+      {
+        "kind": "grid_floor",
+        "color": [
+          58,
+          62,
+          74
+        ],
+        "height": 0.3,
+        "count": 10,
+        "speed": 0
+      },
+      {
+        "kind": "beams",
+        "color": [
+          86,
+          90,
+          102
+        ],
+        "height": 0.72,
+        "count": 6,
+        "speed": 0
+      }
+    ]
+  },
+  "rain_rooftop": {
+    "sky_top": [
+      16,
+      18,
+      24
+    ],
+    "sky_bottom": [
+      54,
+      58,
+      68
+    ],
+    "floor": [
+      26,
+      28,
+      34
+    ],
+    "weather": "rain",
+    "wireframe": false,
+    "cracks": false,
+    "layers": [
+      {
+        "kind": "orb",
+        "color": [
+          180,
+          184,
+          198
+        ],
+        "height": 0.22,
+        "count": 1,
+        "speed": 0
+      },
+      {
+        "kind": "buildings",
+        "color": [
+          32,
+          34,
+          42
+        ],
+        "height": 0.52,
+        "count": 9,
+        "speed": 0
+      }
+    ]
+  },
+  "mirror_hall": {
+    "sky_top": [
+      18,
+      18,
+      24
+    ],
+    "sky_bottom": [
+      64,
+      66,
+      74
+    ],
+    "floor": [
+      32,
+      32,
+      38
+    ],
+    "weather": "sparks",
+    "wireframe": true,
+    "cracks": true,
+    "layers": [
+      {
+        "kind": "pillars",
+        "color": [
+          74,
+          76,
+          86
+        ],
+        "height": 0.68,
+        "count": 6,
+        "speed": 0
+      },
+      {
+        "kind": "beams",
+        "color": [
+          130,
+          134,
+          148
+        ],
+        "height": 0.74,
+        "count": 5,
+        "speed": 0
+      }
+    ]
+  },
+  "clock_monoliths": {
+    "sky_top": [
+      20,
+      22,
+      28
+    ],
+    "sky_bottom": [
+      66,
+      70,
+      80
+    ],
+    "floor": [
+      28,
+      30,
+      34
+    ],
+    "weather": "ash",
+    "wireframe": true,
+    "cracks": true,
+    "layers": [
+      {
+        "kind": "orb",
+        "color": [
+          160,
+          166,
+          180
+        ],
+        "height": 0.44,
+        "count": 1,
+        "speed": 0
+      },
+      {
+        "kind": "pillars",
+        "color": [
+          40,
+          42,
+          50
+        ],
+        "height": 0.62,
+        "count": 5,
+        "speed": 0
+      }
+    ]
+  },
+  "ash_crater": {
+    "sky_top": [
+      24,
+      22,
+      24
+    ],
+    "sky_bottom": [
+      78,
+      72,
+      72
+    ],
+    "floor": [
+      34,
+      30,
+      32
+    ],
+    "weather": "ash",
+    "wireframe": false,
+    "cracks": true,
+    "layers": [
+      {
+        "kind": "mountains",
+        "color": [
+          48,
+          44,
+          46
+        ],
+        "height": 0.45,
+        "count": 5,
+        "speed": 0
+      },
+      {
+        "kind": "hills",
+        "color": [
+          36,
+          34,
+          36
+        ],
+        "height": 0.25,
+        "count": 4,
+        "speed": 0
+      }
+    ]
+  },
+  "gravity_well": {
+    "sky_top": [
+      14,
+      14,
+      22
+    ],
+    "sky_bottom": [
+      52,
+      50,
+      68
+    ],
+    "floor": [
+      24,
+      22,
+      32
+    ],
+    "weather": "sparks",
+    "wireframe": true,
+    "cracks": true,
+    "layers": [
+      {
+        "kind": "orb",
+        "color": [
+          148,
+          144,
+          170
+        ],
+        "height": 0.48,
+        "count": 1,
+        "speed": 0
+      },
+      {
+        "kind": "beams",
+        "color": [
+          88,
+          84,
+          110
+        ],
+        "height": 0.72,
+        "count": 8,
+        "speed": 0
+      }
+    ]
+  },
+  "broken_monoliths": {
+    "sky_top": [
+      26,
+      26,
+      28
+    ],
+    "sky_bottom": [
+      82,
+      82,
+      86
+    ],
+    "floor": [
+      34,
+      34,
+      38
+    ],
+    "weather": "ash",
+    "wireframe": true,
+    "cracks": true,
+    "layers": [
+      {
+        "kind": "mountains",
+        "color": [
+          54,
+          54,
+          58
+        ],
+        "height": 0.46,
+        "count": 6,
+        "speed": 0
+      },
+      {
+        "kind": "pillars",
+        "color": [
+          40,
+          40,
+          44
+        ],
+        "height": 0.56,
+        "count": 5,
+        "speed": 0
+      }
+    ]
+  },
+  "storm_bridge": {
+    "sky_top": [
+      12,
+      14,
+      20
+    ],
+    "sky_bottom": [
+      48,
+      52,
+      62
+    ],
+    "floor": [
+      22,
+      24,
+      30
+    ],
+    "weather": "rain",
+    "wireframe": true,
+    "cracks": false,
+    "layers": [
+      {
+        "kind": "beams",
+        "color": [
+          108,
+          112,
+          126
+        ],
+        "height": 0.72,
+        "count": 7,
+        "speed": 0
+      },
+      {
+        "kind": "pillars",
+        "color": [
+          30,
+          32,
+          38
+        ],
+        "height": 0.65,
+        "count": 4,
+        "speed": 0
+      }
+    ]
+  },
+  "abyss_pillars": {
+    "sky_top": [
+      10,
+      10,
+      14
+    ],
+    "sky_bottom": [
+      42,
+      42,
+      52
+    ],
+    "floor": [
+      20,
+      20,
+      26
+    ],
+    "weather": "sparks",
+    "wireframe": true,
+    "cracks": true,
+    "layers": [
+      {
+        "kind": "pillars",
+        "color": [
+          32,
+          32,
+          40
+        ],
+        "height": 0.72,
+        "count": 7,
+        "speed": 0
+      }
+    ]
+  },
+  "temple": {
+    "sky_top": [
+      30,
+      15,
+      45
+    ],
+    "sky_bottom": [
+      120,
+      55,
+      50
+    ],
+    "floor": [
+      55,
+      40,
+      35
+    ],
+    "layers": [
+      {
+        "kind": "orb",
+        "color": [
+          190,
+          150,
+          90
+        ],
+        "height": 0.3,
+        "count": 8,
+        "speed": 0
+      },
+      {
+        "kind": "mountains",
+        "color": [
+          45,
+          25,
+          45
+        ],
+        "height": 0.4,
+        "count": 4,
+        "speed": 0
+      },
+      {
+        "kind": "pillars",
+        "color": [
+          110,
+          35,
+          30
+        ],
+        "height": 0.55,
+        "count": 5,
+        "speed": 0
+      }
+    ]
+  },
+  "space_station": {
+    "sky_top": [
+      3,
+      3,
+      15
+    ],
+    "sky_bottom": [
+      15,
+      15,
+      45
+    ],
+    "floor": [
+      50,
+      55,
+      70
+    ],
+    "layers": [
+      {
+        "kind": "particles",
+        "color": [
+          180,
+          185,
+          210
+        ],
+        "height": 0.35,
+        "count": 70,
+        "speed": 8
+      },
+      {
+        "kind": "orb",
+        "color": [
+          60,
+          110,
+          170
+        ],
+        "height": 0.45,
+        "count": 8,
+        "speed": 0
+      },
+      {
+        "kind": "pillars",
+        "color": [
+          70,
+          75,
+          95
+        ],
+        "height": 0.7,
+        "count": 4,
+        "speed": 0
+      }
+    ]
+  },
+  "underwater": {
+    "sky_top": [
+      5,
+      45,
+      75
+    ],
+    "sky_bottom": [
+      5,
+      20,
+      45
+    ],
+    "floor": [
+      80,
+      70,
+      45
+    ],
+    "layers": [
+      {
+        "kind": "beams",
+        "color": [
+          40,
+          95,
+          120
+        ],
+        "height": 0.7,
+        "count": 6,
+        "speed": 0
+      },
+      {
+        "kind": "hills",
+        "color": [
+          10,
+          50,
+          60
+        ],
+        "height": 0.25,
+        "count": 6,
+        "speed": 0
+      },
+      {
+        "kind": "particles",
+        "color": [
+          140,
+          200,
+          220
+        ],
+        "height": 0.35,
+        "count": 45,
+        "speed": -70
+      }
+    ]
+  },
+  "sakura": {
+    "sky_top": [
+      45,
+      30,
+      70
+    ],
+    "sky_bottom": [
+      135,
+      80,
+      110
+    ],
+    "floor": [
+      60,
+      45,
+      50
+    ],
+    "layers": [
+      {
+        "kind": "hills",
+        "color": [
+          70,
+          45,
+          75
+        ],
+        "height": 0.2,
+        "count": 4,
+        "speed": 0
+      },
+      {
+        "kind": "trees",
+        "color": [
+          175,
+          95,
+          135
+        ],
+        "height": 0.5,
+        "count": 5,
+        "speed": 0
+      },
+      {
+        "kind": "particles",
+        "color": [
+          230,
+          150,
+          180
+        ],
+        "height": 0.35,
+        "count": 60,
+        "speed": 60
+      }
+    ]
+  },
+  "thunder_peak": {
+    "sky_top": [
+      10,
+      12,
+      20
+    ],
+    "sky_bottom": [
+      50,
+      55,
+      75
+    ],
+    "floor": [
+      35,
+      35,
+      45
+    ],
+    "layers": [
+      {
+        "kind": "mountains",
+        "color": [
+          30,
+          33,
+          48
+        ],
+        "height": 0.6,
+        "count": 4,
+        "speed": 0
+      },
+      {
+        "kind": "mountains",
+        "color": [
+          20,
+          22,
+          32
+        ],
+        "height": 0.3,
+        "count": 7,
+        "speed": 0
+      },
+      {
+        "kind": "particles",
+        "color": [
+          120,
+          140,
+          190
+        ],
+        "height": 0.35,
+        "count": 80,
+        "speed": 150
+      }
+    ]
+  },
+  "neon_city": {
+    "sky_top": [
+      8,
+      3,
+      25
+    ],
+    "sky_bottom": [
+      55,
+      10,
+      65
+    ],
+    "floor": [
+      20,
+      15,
+      35
+    ],
+    "layers": [
+      {
+        "kind": "orb",
+        "color": [
+          170,
+          40,
+          120
+        ],
+        "height": 0.4,
+        "count": 8,
+        "speed": 0
+      },
+      {
+        "kind": "buildings",
+        "color": [
+          18,
+          45,
+          70
+        ],
+        "height": 0.5,
+        "count": 9,
+        "speed": 0
+      },
+      {
+        "kind": "buildings",
+        "color": [
+          35,
+          15,
+          55
+        ],
+        "height": 0.28,
+        "count": 12,
+        "speed": 0
+      },
+      {
+        "kind": "beams",
+        "color": [
+          0,
+          120,
+          140
+        ],
+        "height": 0.3,
+        "count": 3,
+        "speed": 0
+      }
+    ]
+  },
+  "crystal_geode_core": {
+    "sky_top": [
+      15,
+      8,
+      25
+    ],
+    "sky_bottom": [
+      35,
+      15,
+      50
+    ],
+    "floor": [
+      20,
+      10,
+      30
+    ],
+    "layers": [
+      {
+        "kind": "orb",
+        "color": [
+          180,
+          80,
+          220
+        ],
+        "height": 0.45,
+        "count": 1,
+        "speed": 0
+      },
+      {
+        "kind": "mountains",
+        "color": [
+          45,
+          20,
+          65
+        ],
+        "height": 0.6,
+        "count": 6,
+        "speed": 0
+      },
+      {
+        "kind": "pillars",
+        "color": [
+          70,
+          35,
+          100
+        ],
+        "height": 0.4,
+        "count": 5,
+        "speed": 0
+      },
+      {
+        "kind": "particles",
+        "color": [
+          198,
+          118,
+          252
+        ],
+        "height": 0.1,
+        "count": 45,
+        "speed": -40
+      },
+      {
+        "kind": "beams",
+        "color": [
+          120,
+          60,
+          160
+        ],
+        "height": 0.7,
+        "count": 3,
+        "speed": 0
+      }
+    ]
+  },
+  "mechanical_clockwork_aby": {
+    "sky_top": [
+      12,
+      10,
+      8
+    ],
+    "sky_bottom": [
+      30,
+      22,
+      15
+    ],
+    "floor": [
+      22,
+      18,
+      14
+    ],
+    "layers": [
+      {
+        "kind": "orb",
+        "color": [
+          180,
+          90,
+          30
+        ],
+        "height": 0.5,
+        "count": 1,
+        "speed": 0
+      },
+      {
+        "kind": "buildings",
+        "color": [
+          45,
+          35,
+          25
+        ],
+        "height": 0.65,
+        "count": 8,
+        "speed": 0
+      },
+      {
+        "kind": "pillars",
+        "color": [
+          75,
+          55,
+          38
+        ],
+        "height": 0.45,
+        "count": 6,
+        "speed": 0
+      },
+      {
+        "kind": "particles",
+        "color": [
+          220,
+          140,
+          40
+        ],
+        "height": 0.08,
+        "count": 60,
+        "speed": -90
+      },
+      {
+        "kind": "beams",
+        "color": [
+          110,
+          85,
+          55
+        ],
+        "height": 0.5,
+        "count": 4,
+        "speed": 0
+      }
+    ]
+  }
+}

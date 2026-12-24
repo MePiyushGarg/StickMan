@@ -1,0 +1,760 @@
+{
+  "snapshots": [
+    {
+      "video_id": "7I-89seW2kI",
+      "at": "2026-12-08T03:43:05Z",
+      "age_hours": 0.2,
+      "views": 4
+    },
+    {
+      "video_id": "7I-89seW2kI",
+      "at": "2026-12-08T05:02:26Z",
+      "age_hours": 1.5,
+      "views": 4
+    },
+    {
+      "video_id": "ZplQrrq3yW4",
+      "at": "2026-12-09T00:54:52Z",
+      "age_hours": 10.9,
+      "views": 918
+    },
+    {
+      "video_id": "7I-89seW2kI",
+      "at": "2026-12-09T00:54:52Z",
+      "age_hours": 21.4,
+      "views": 17
+    },
+    {
+      "video_id": "U2TX6EznNbI",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 15.2,
+      "views": 3
+    },
+    {
+      "video_id": "VpBOMHSKRiE",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 15.2,
+      "views": 5
+    },
+    {
+      "video_id": "PbETPk-K8Gk",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 20.7,
+      "views": 2
+    },
+    {
+      "video_id": "z-1C49nIsAM",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 20.7,
+      "views": 0
+    },
+    {
+      "video_id": "FqNdzf3tqFI",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 25.7,
+      "views": 1056
+    },
+    {
+      "video_id": "JYg4tj5hj4c",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 25.7,
+      "views": 105
+    },
+    {
+      "video_id": "Wfg4LkDSvXc",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 25.7,
+      "views": 134
+    },
+    {
+      "video_id": "ZplQrrq3yW4",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 39.2,
+      "views": 1020
+    },
+    {
+      "video_id": "7I-89seW2kI",
+      "at": "2026-12-10T05:12:04Z",
+      "age_hours": 49.7,
+      "views": 28
+    },
+    {
+      "video_id": "d4Lk6Vzzh7M",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 3.8,
+      "views": 76
+    },
+    {
+      "video_id": "75_oWKoGtv8",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 17.3,
+      "views": 75
+    },
+    {
+      "video_id": "ukRuNPDv2OY",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 22.8,
+      "views": 44
+    },
+    {
+      "video_id": "U2TX6EznNbI",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 41.3,
+      "views": 3
+    },
+    {
+      "video_id": "VpBOMHSKRiE",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 41.3,
+      "views": 5
+    },
+    {
+      "video_id": "PbETPk-K8Gk",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 46.8,
+      "views": 3
+    },
+    {
+      "video_id": "z-1C49nIsAM",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 46.8,
+      "views": 1
+    },
+    {
+      "video_id": "FqNdzf3tqFI",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 51.8,
+      "views": 1056
+    },
+    {
+      "video_id": "JYg4tj5hj4c",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 51.8,
+      "views": 105
+    },
+    {
+      "video_id": "Wfg4LkDSvXc",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 51.8,
+      "views": 153
+    },
+    {
+      "video_id": "ZplQrrq3yW4",
+      "at": "2026-12-11T07:15:35Z",
+      "age_hours": 65.3,
+      "views": 1022
+    },
+    {
+      "video_id": "OnU5xorDock",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 3.7,
+      "views": 70
+    },
+    {
+      "video_id": "f5ULdyrjdMk",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 17.2,
+      "views": 973
+    },
+    {
+      "video_id": "wNedtzGeJ_w",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 22.7,
+      "views": 102
+    },
+    {
+      "video_id": "d4Lk6Vzzh7M",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 27.7,
+      "views": 437
+    },
+    {
+      "video_id": "75_oWKoGtv8",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 41.2,
+      "views": 134
+    },
+    {
+      "video_id": "ukRuNPDv2OY",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 46.7,
+      "views": 47
+    },
+    {
+      "video_id": "U2TX6EznNbI",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 65.2,
+      "views": 3
+    },
+    {
+      "video_id": "VpBOMHSKRiE",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 65.2,
+      "views": 5
+    },
+    {
+      "video_id": "PbETPk-K8Gk",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 70.7,
+      "views": 3
+    },
+    {
+      "video_id": "z-1C49nIsAM",
+      "at": "2026-12-12T07:11:36Z",
+      "age_hours": 70.7,
+      "views": 1
+    },
+    {
+      "video_id": "ydf2rAJYqEo",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 2.2,
+      "views": 201
+    },
+    {
+      "video_id": "wciWMnLOmYs",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 15.7,
+      "views": 42
+    },
+    {
+      "video_id": "D8DE6eax9TE",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 21.2,
+      "views": 133
+    },
+    {
+      "video_id": "OnU5xorDock",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 26.2,
+      "views": 778
+    },
+    {
+      "video_id": "f5ULdyrjdMk",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 39.7,
+      "views": 1038
+    },
+    {
+      "video_id": "wNedtzGeJ_w",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 45.2,
+      "views": 114
+    },
+    {
+      "video_id": "d4Lk6Vzzh7M",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 50.2,
+      "views": 644
+    },
+    {
+      "video_id": "75_oWKoGtv8",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 63.7,
+      "views": 135
+    },
+    {
+      "video_id": "ukRuNPDv2OY",
+      "at": "2026-12-13T05:42:34Z",
+      "age_hours": 69.2,
+      "views": 47
+    },
+    {
+      "video_id": "4j_Mx7dG5hI",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 3.4,
+      "views": 593
+    },
+    {
+      "video_id": "ydf2rAJYqEo",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 8.4,
+      "views": 681
+    },
+    {
+      "video_id": "wciWMnLOmYs",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 21.9,
+      "views": 47
+    },
+    {
+      "video_id": "D8DE6eax9TE",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 27.4,
+      "views": 143
+    },
+    {
+      "video_id": "OnU5xorDock",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 32.4,
+      "views": 899
+    },
+    {
+      "video_id": "f5ULdyrjdMk",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 45.9,
+      "views": 1038
+    },
+    {
+      "video_id": "wNedtzGeJ_w",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 51.4,
+      "views": 116
+    },
+    {
+      "video_id": "d4Lk6Vzzh7M",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 56.4,
+      "views": 644
+    },
+    {
+      "video_id": "75_oWKoGtv8",
+      "at": "2026-12-13T11:53:54Z",
+      "age_hours": 69.9,
+      "views": 135
+    },
+    {
+      "video_id": "orjFWvrPrvg",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 1.8,
+      "views": 178
+    },
+    {
+      "video_id": "y0PLNqADIeU",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 15.3,
+      "views": 77
+    },
+    {
+      "video_id": "4j_Mx7dG5hI",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 20.8,
+      "views": 1009
+    },
+    {
+      "video_id": "ydf2rAJYqEo",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 25.8,
+      "views": 870
+    },
+    {
+      "video_id": "wciWMnLOmYs",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 39.3,
+      "views": 70
+    },
+    {
+      "video_id": "D8DE6eax9TE",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 44.8,
+      "views": 204
+    },
+    {
+      "video_id": "OnU5xorDock",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 49.8,
+      "views": 925
+    },
+    {
+      "video_id": "f5ULdyrjdMk",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 63.3,
+      "views": 1041
+    },
+    {
+      "video_id": "wNedtzGeJ_w",
+      "at": "2026-12-14T05:15:48Z",
+      "age_hours": 68.8,
+      "views": 117
+    },
+    {
+      "video_id": "QsN6Wr1JKL0",
+      "at": "2026-12-20T03:49:38Z",
+      "age_hours": 0.8,
+      "views": 240
+    },
+    {
+      "video_id": "W7Z_CoPJjO4",
+      "at": "2026-12-20T18:43:34Z",
+      "age_hours": 4.7,
+      "views": 501
+    },
+    {
+      "video_id": "fehupqk5xoc",
+      "at": "2026-12-20T18:43:34Z",
+      "age_hours": 10.7,
+      "views": 812
+    },
+    {
+      "video_id": "QsN6Wr1JKL0",
+      "at": "2026-12-20T18:43:34Z",
+      "age_hours": 15.7,
+      "views": 798
+    },
+    {
+      "video_id": "WDhCfFooS6w",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 8.2,
+      "views": 0
+    },
+    {
+      "video_id": "PTgNb7ZJtVM",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 8.2,
+      "views": 0
+    },
+    {
+      "video_id": "2pwW9lMfGdE",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 14.2,
+      "views": 0
+    },
+    {
+      "video_id": "0uurS8z0FZs",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 14.2,
+      "views": 79
+    },
+    {
+      "video_id": "uuP3tThP3a8",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 19.2,
+      "views": 702
+    },
+    {
+      "video_id": "ADKeHrVQ7K0",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 19.2,
+      "views": 262
+    },
+    {
+      "video_id": "W7Z_CoPJjO4",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 32.2,
+      "views": 826
+    },
+    {
+      "video_id": "fehupqk5xoc",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 38.2,
+      "views": 836
+    },
+    {
+      "video_id": "QsN6Wr1JKL0",
+      "at": "2026-12-21T22:11:47Z",
+      "age_hours": 43.2,
+      "views": 986
+    },
+    {
+      "video_id": "UQ6kUNj14Ak",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 6.5,
+      "views": 489
+    },
+    {
+      "video_id": "gYrJiISZQ9s",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 12.5,
+      "views": 0
+    },
+    {
+      "video_id": "ErJ0ZRr1AHc",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 17.5,
+      "views": 225
+    },
+    {
+      "video_id": "WDhCfFooS6w",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 30.5,
+      "views": 2
+    },
+    {
+      "video_id": "PTgNb7ZJtVM",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 30.5,
+      "views": 0
+    },
+    {
+      "video_id": "2pwW9lMfGdE",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 36.5,
+      "views": 0
+    },
+    {
+      "video_id": "0uurS8z0FZs",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 36.5,
+      "views": 88
+    },
+    {
+      "video_id": "uuP3tThP3a8",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 41.5,
+      "views": 706
+    },
+    {
+      "video_id": "ADKeHrVQ7K0",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 41.5,
+      "views": 300
+    },
+    {
+      "video_id": "W7Z_CoPJjO4",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 54.5,
+      "views": 834
+    },
+    {
+      "video_id": "fehupqk5xoc",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 60.5,
+      "views": 840
+    },
+    {
+      "video_id": "QsN6Wr1JKL0",
+      "at": "2026-12-22T20:29:42Z",
+      "age_hours": 65.5,
+      "views": 987
+    },
+    {
+      "video_id": "JXIMs65NjM0",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 3.3,
+      "views": 0
+    },
+    {
+      "video_id": "mYn9wgTZ_pc",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 16.3,
+      "views": 62
+    },
+    {
+      "video_id": "UW-a5Q6nisk",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 27.3,
+      "views": 840
+    },
+    {
+      "video_id": "UQ6kUNj14Ak",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 40.2,
+      "views": 575
+    },
+    {
+      "video_id": "gYrJiISZQ9s",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 46.2,
+      "views": 0
+    },
+    {
+      "video_id": "ErJ0ZRr1AHc",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 51.3,
+      "views": 225
+    },
+    {
+      "video_id": "WDhCfFooS6w",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 64.2,
+      "views": 3
+    },
+    {
+      "video_id": "PTgNb7ZJtVM",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 64.2,
+      "views": 0
+    },
+    {
+      "video_id": "2pwW9lMfGdE",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 70.3,
+      "views": 0
+    },
+    {
+      "video_id": "0uurS8z0FZs",
+      "at": "2026-12-24T06:15:27Z",
+      "age_hours": 70.3,
+      "views": 90
+    },
+    {
+      "video_id": "JXIMs65NjM0",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 3.7,
+      "views": 7
+    },
+    {
+      "video_id": "mYn9wgTZ_pc",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 16.7,
+      "views": 62
+    },
+    {
+      "video_id": "UW-a5Q6nisk",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 27.7,
+      "views": 867
+    },
+    {
+      "video_id": "UQ6kUNj14Ak",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 40.7,
+      "views": 575
+    },
+    {
+      "video_id": "gYrJiISZQ9s",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 46.7,
+      "views": 0
+    },
+    {
+      "video_id": "ErJ0ZRr1AHc",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 51.7,
+      "views": 225
+    },
+    {
+      "video_id": "WDhCfFooS6w",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 64.7,
+      "views": 3
+    },
+    {
+      "video_id": "PTgNb7ZJtVM",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 64.7,
+      "views": 0
+    },
+    {
+      "video_id": "2pwW9lMfGdE",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 70.7,
+      "views": 0
+    },
+    {
+      "video_id": "0uurS8z0FZs",
+      "at": "2026-12-24T06:39:54Z",
+      "age_hours": 70.7,
+      "views": 90
+    },
+    {
+      "video_id": "JXIMs65NjM0",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 4.4,
+      "views": 7
+    },
+    {
+      "video_id": "mYn9wgTZ_pc",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 17.4,
+      "views": 62
+    },
+    {
+      "video_id": "UW-a5Q6nisk",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 28.4,
+      "views": 951
+    },
+    {
+      "video_id": "UQ6kUNj14Ak",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 41.4,
+      "views": 575
+    },
+    {
+      "video_id": "gYrJiISZQ9s",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 47.4,
+      "views": 0
+    },
+    {
+      "video_id": "ErJ0ZRr1AHc",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 52.4,
+      "views": 225
+    },
+    {
+      "video_id": "WDhCfFooS6w",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 65.4,
+      "views": 3
+    },
+    {
+      "video_id": "PTgNb7ZJtVM",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 65.4,
+      "views": 0
+    },
+    {
+      "video_id": "2pwW9lMfGdE",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 71.4,
+      "views": 0
+    },
+    {
+      "video_id": "0uurS8z0FZs",
+      "at": "2026-12-24T07:26:35Z",
+      "age_hours": 71.4,
+      "views": 90
+    },
+    {
+      "video_id": "JXIMs65NjM0",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 4.8,
+      "views": 8
+    },
+    {
+      "video_id": "mYn9wgTZ_pc",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 17.8,
+      "views": 62
+    },
+    {
+      "video_id": "UW-a5Q6nisk",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 28.8,
+      "views": 961
+    },
+    {
+      "video_id": "UQ6kUNj14Ak",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 41.8,
+      "views": 575
+    },
+    {
+      "video_id": "gYrJiISZQ9s",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 47.8,
+      "views": 0
+    },
+    {
+      "video_id": "ErJ0ZRr1AHc",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 52.8,
+      "views": 225
+    },
+    {
+      "video_id": "WDhCfFooS6w",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 65.7,
+      "views": 3
+    },
+    {
+      "video_id": "PTgNb7ZJtVM",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 65.8,
+      "views": 0
+    },
+    {
+      "video_id": "2pwW9lMfGdE",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 71.8,
+      "views": 0
+    },
+    {
+      "video_id": "0uurS8z0FZs",
+      "at": "2026-12-24T07:45:36Z",
+      "age_hours": 71.8,
+      "views": 90
+    }
+  ]
+}
