@@ -145,7 +145,19 @@ for attempt in range(5):
             part.get("text", "")
             for part in data["candidates"][0]["content"]["parts"]
         )
+        
+    try:
+        text = "".join(
+            part.get("text", "")
+            for part in data["candidates"][0]["content"]["parts"]
+        )
         return json.loads(text)
+
+    except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            f"Gemini returned an invalid story response: {data}"
+        ) from exc
+        
     except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
         raise RuntimeError(
             f"Gemini returned an invalid story response: {data}"
