@@ -42,6 +42,3 @@ Master ledger of every published/scheduled Short. Do not edit by hand.
 | 2026-12-22T14:00:00Z | UQ6kUNj14Ak | The Ultimate Checkout Escape Plan 🌿 | The 'Do You Have a Loyalty Card?' Panic | humor | Sir, I am officially a ficus tree... |
 | 2026-12-23T03:00:00Z | UW-a5Q6nisk | When Autocorrect Takes Things WAY Too Far | When Autocorrect Tries to Help | shock | The FBI is outside my house because... |
 | 2026-12-23T14:00:00Z | mYn9wgTZ_pc | I judge my entire life on this shot | The Public Trash Can Basketball Shot | humor | I judge my entire worth on this... |
-| 2026-12-24T03:00:00Z | JXIMs65NjM0 | How We All Search for Wi-Fi Signal | The Mysterious Wi-Fi Dead Zone | humor | Don't breathe, the Wi-Fi will notice us. |
-| 2026-12-24T08:00:00Z | KCcmXg2eQ18 | He Forgot to Cancel the Free Trial... | The Endless Subscription Trial Trap | shock | Why is an accountant stealing my couch?! |
-| 2026-12-24T14:00:00Z | AfzV2YZApUM | When Your Group Partner Finally 'Helps' | The Group Project Free-Rider | humor | Wait, why is our final project Comic Sans?! |
