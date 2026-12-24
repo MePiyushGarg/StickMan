@@ -190,7 +190,7 @@ def generate_story(kind: str) -> dict:
         print("No Gemini API key found; using the built-in story so the build can continue.")
         return fallback
 
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     model = model.removeprefix("models/")
     url = (
         "https://generativelanguage.googleapis.com/v1beta/"
