@@ -1,8 +1,12 @@
 """Code-drawn fight arenas. Kept dim so the fighters and captions stay readable."""
+import json
 import random
 import zlib
 
-ARENAS = ["rooftop", "dojo", "forest", "desert", "volcano", "ice"]
+from .common import CONFIG, jload
+
+BUILTIN = ["rooftop", "dojo", "forest", "desert", "volcano", "ice"]
+KINDS = ["orb", "buildings", "mountains", "trees", "pillars", "hills", "particles", "beams"]
 # sky top, sky bottom, floor
 COLORS = {
     "rooftop": ((8, 10, 35), (45, 30, 80), (28, 28, 40)),
@@ -12,6 +16,74 @@ COLORS = {
     "volcano": ((20, 5, 8), (110, 28, 12), (32, 18, 18)),
     "ice":     ((8, 25, 55), (50, 100, 140), (70, 100, 125)),
 }
+
+
+def _rgb(c, limit=255):
+    """Valid RGB, darkened to `limit` brightness so fighters and captions stay readable."""
+    c = [max(0, min(255, int(x))) for x in c[:3]]
+    if len(c) != 3:
+        raise ValueError("colour needs 3 numbers")
+    k = min(1.0, limit / max(1.0, sum(c) / 3))
+    return tuple(int(x * k) for x in c)
+
+
+def clean(spec):
+    """Check an arena description (plain data, never code). Raises if unusable."""
+    layers = [{"kind": l["kind"], "color": _rgb(l["color"], 190),
+               "height": max(.05, min(.75, float(l.get("height", .35)))),
+               "count": max(1, min(80, int(l.get("count", 8)))),
+               "speed": max(-150, min(150, int(l.get("speed", 0))))}
+              for l in spec["layers"] if l.get("kind") in KINDS][:5]
+    if not layers:
+        raise ValueError("no usable layers")
+    return {"sky_top": _rgb(spec["sky_top"], 90), "sky_bottom": _rgb(spec["sky_bottom"], 110),
+            "floor": _rgb(spec["floor"], 90), "layers": layers}
+
+
+def custom():
+    out = {}
+    for name, spec in (jload(CONFIG / "arenas.json", {}) or {}).items():
+        try:
+            out[name] = clean(spec)
+        except (KeyError, TypeError, ValueError):
+            print(f"[factory] skipped bad arena {name}", flush=True)
+    return out
+
+
+CUSTOM = custom()
+ARENAS = BUILTIN + [n for n in CUSTOM if n not in BUILTIN]
+COLORS.update({n: (s["sky_top"], s["sky_bottom"], s["floor"]) for n, s in CUSTOM.items()})
+
+
+def draw_layer(d, l, r, W, H, gy, px, t):
+    col, h, n = l["color"], gy * l["height"], l["count"]
+    kind = l["kind"]
+    if kind == "orb":
+        s = h / 2
+        d.ellipse([W * .7 - s, gy * .3 - s, W * .7 + s, gy * .3 + s], fill=col)
+        return
+    if kind == "particles":
+        for _ in range(n):
+            x, y, s = r.randint(0, W), (r.randint(0, H) + t * l["speed"]) % gy, r.randint(3, 8)
+            d.ellipse([x, y, x + s, y + s], fill=col)
+        return
+    step = (W + 200) / n
+    for i in range(n):
+        x, v = -100 + step * (i + .5) + px, h * r.uniform(.65, 1)
+        if kind == "buildings":
+            d.rectangle([x - step * .42, gy - v, x + step * .42, gy], fill=col)
+        elif kind == "mountains":
+            d.polygon([(x - step, gy), (x, gy - v), (x + step, gy)], fill=col)
+        elif kind == "trees":
+            d.rectangle([x - 10, gy - v * .6, x + 10, gy], fill=col)
+            d.ellipse([x - v * .28, gy - v, x + v * .28, gy - v * .45], fill=col)
+        elif kind == "pillars":
+            d.rectangle([x - 24, gy - h, x + 24, gy], fill=col)
+            d.rectangle([x - 42, gy - h - 25, x + 42, gy - h], fill=col)
+        elif kind == "hills":
+            d.pieslice([x - step, gy - v, x + step, gy + v], 180, 360, fill=col)
+        elif kind == "beams":
+            d.line([(x, 0), (x + h * .25, gy)], fill=col, width=5)
 
 
 def pick(name, seed):
@@ -26,7 +98,10 @@ def draw(d, name, W, H, gy, dx, t):
     r = random.Random(name)
     px = -dx * 0.3  # slow parallax with the camera
     dark = tuple(int(c * 0.55) for c in low)
-    if name == "rooftop":
+    if name in CUSTOM:
+        for layer in CUSTOM[name]["layers"]:
+            draw_layer(d, layer, r, W, H, gy, px, t)
+    elif name == "rooftop":
         d.ellipse([W * .74, gy * .16, W * .74 + 130, gy * .16 + 130], fill=(190, 190, 215))
         x = -80
         while x < W + 80:
