@@ -1,62 +1,120 @@
+
 import json
-from openai import OpenAI
-from .config import read_json, setting
+import os
+import requests
+
+from config import read_json
+
 
 def generate_story(kind: str) -> dict:
-    client = OpenAI(api_key=setting("OPENAI_API_KEY"))
+    api_key = os.getenv("LLM_API_KEY")
+    model = os.getenv("LLM_MODEL", "gemini-flash-latest")
+
+    if not api_key:
+        raise RuntimeError("LLM_API_KEY is missing from GitHub Secrets.")
+
     settings = read_json("config/settings.json")
     bible = read_json("config/characters.json")
-    duration = settings["shorts_duration_seconds"] if kind == "short" else settings["long_duration_seconds"]
+
+    duration = (
+        settings["shorts_duration_seconds"]
+        if kind == "short"
+        else settings["long_duration_seconds"]
+    )
+
     schema = {
-        "type": "object",
-        "additionalProperties": False,
+        "type": "OBJECT",
         "properties": {
-            "title": {"type": "string"},
-            "description": {"type": "string"},
-            "tags": {"type": "array", "items": {"type": "string"}},
-            "hook": {"type": "string"},
+            "title": {"type": "STRING"},
+            "description": {"type": "STRING"},
+            "tags": {
+                "type": "ARRAY",
+                "items": {"type": "STRING"}
+            },
+            "hook": {"type": "STRING"},
             "scenes": {
-                "type": "array",
-                "minItems": 3,
+                "type": "ARRAY",
                 "items": {
-                    "type": "object",
-                    "additionalProperties": False,
+                    "type": "OBJECT",
                     "properties": {
-                        "duration": {"type": "integer"},
-                        "location": {"type": "string"},
-                        "action": {"type": "string"},
-                        "camera": {"type": "string"},
-                        "caption": {"type": "string"},
-                        "characters": {"type": "array", "items": {"type": "string"}},
-                        "mood": {"type": "string"}
+                        "duration": {"type": "INTEGER"},
+                        "location": {"type": "STRING"},
+                        "action": {"type": "STRING"},
+                        "camera": {"type": "STRING"},
+                        "caption": {"type": "STRING"},
+                        "characters": {
+                            "type": "ARRAY",
+                            "items": {"type": "STRING"}
+                        },
+                        "mood": {"type": "STRING"}
                     },
-                    "required": ["duration", "location", "action", "camera", "caption", "characters", "mood"]
+                    "required": [
+                        "duration", "location", "action",
+                        "camera", "caption", "characters", "mood"
+                    ]
                 }
             },
-            "ending": {"type": "string"},
-            "narration": {"type": "string"}
+            "ending": {"type": "STRING"},
+            "narration": {"type": "STRING"}
         },
-        "required": ["title", "description", "tags", "hook", "scenes", "ending", "narration"]
+        "required": [
+            "title", "description", "tags", "hook",
+            "scenes", "ending", "narration"
+        ]
     }
-    prompt = f'''
+
+    prompt = f"""
 Create a completely original {kind} for a continuing animated action series.
-Target runtime: about {duration} seconds. Language: {settings["language"]}.
+
+Target runtime: about {duration} seconds.
+Language: English.
 Series bible: {json.dumps(bible, ensure_ascii=False)}
 Visual style: {settings["visual_style"]}
+
 Rules:
-- Create fresh choreography and story beats; never imitate a named channel, film, game, creator or existing scene.
-- Use only characters from the bible.
-- Each scene must be visually filmable by a simple 2D animator.
+- Create fresh choreography and story beats.
+- Use only characters from the series bible.
+- Make every scene visually filmable by a simple 2D animator.
 - Give the opening a strong visual hook in the first 2 seconds.
-- Use concise on-screen captions; provide a natural English narration track that complements the action.
+- Use concise captions and natural English narration.
 - For a Short, create a self-contained micro-story with a satisfying payoff.
 - For a long episode, use setup, escalation, reversal, climax and ending.
-- Make scene durations sum to approximately {duration} seconds.
-Return only the requested structured object.
-'''
-    response = client.responses.create(
-        model=setting("OPENAI_MODEL", "gpt-4.1-mini"),
-        input=prompt,
-        text={"format": {"type": "json_schema", "name": "animation_story", "strict": True, "schema": schema}}
+- Make scene durations total approximately {duration} seconds.
+- Return only the requested JSON object.
+"""
+
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/"
+        f"models/{model}:generateContent?key={api_key}"
     )
-    return json.loads(response.output_text)
+
+    payload = {
+        "contents": [
+            {"parts": [{"text": prompt}]}
+        ],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": schema,
+            "temperature": 0.8
+        }
+    }
+
+    response = requests.post(url, json=payload, timeout=180)
+
+    if response.status_code != 200:
+        raise RuntimeError(
+            f"Gemini API error {response.status_code}: {response.text[:1500]}"
+        )
+
+    data = response.json()
+
+    try:
+        text = "".join(
+            part.get("text", "")
+            for part in data["candidates"][0]["content"]["parts"]
+        )
+        return json.loads(text)
+    except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            f"Gemini returned an invalid story response: {data}"
+        ) from exc
