@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-20T03:49:37.992340Z",
+  "generated_at": "2026-12-24T07:26:34.716215Z",
   "channel": {
     "id": "UCSfjZckJdMPau_8VJQxBQvg",
     "title": "Stick Riot",
     "description": "",
     "keywords": "",
     "stats": {
-      "viewCount": "8811",
-      "subscriberCount": "4",
+      "viewCount": "14165",
+      "subscriberCount": "5",
       "hiddenSubscriberCount": false,
-      "videoCount": "25"
+      "videoCount": "39"
     }
   },
   "top_titles": [
@@ -30,6 +30,10 @@
       "views": 1008
     },
     {
+      "title": "Turn Down the Music, I'm Trying to See!",
+      "views": 986
+    },
+    {
       "title": "Never skip the intro around this guy...",
       "views": 935
     },
@@ -38,20 +42,16 @@
       "views": 924
     },
     {
-      "title": "The Scariest 0.5 Seconds of Your Life",
-      "views": 745
+      "title": "When Autocorrect Takes Things WAY Too Far",
+      "views": 871
     },
     {
-      "title": "When 4th Grade Math Breaks a Grown Man",
-      "views": 644
+      "title": "The Ultimate Sibling War Crime",
+      "views": 840
     },
     {
-      "title": "Checking The Empty Fridge Until Food Spawns",
-      "views": 243
-    },
-    {
-      "title": "Turn Down the Music, I'm Trying to See!",
-      "views": 240
+      "title": "Liked a 2017 vacation photo by accident...",
+      "views": 833
     }
   ],
   "recent_titles": [
@@ -59,29 +59,29 @@
     "The Soup Is NOT Hot, I Promise",
     "$1 vs $1,000,000 Coffee Scale!",
     "The trench coat was a terrible idea...",
+    "Turn Down the Music, I'm Trying to See!",
     "Never skip the intro around this guy...",
     "Performing Surgery On Our Last Meal",
+    "When Autocorrect Takes Things WAY Too Far",
+    "The Ultimate Sibling War Crime",
+    "Liked a 2017 vacation photo by accident...",
     "The Scariest 0.5 Seconds of Your Life",
+    "When the bathroom sensor decides you don't exist",
     "When 4th Grade Math Breaks a Grown Man",
+    "The Ultimate Checkout Escape Plan 🌿",
+    "Never Say 'You Too' to the Cashier...",
     "Checking The Empty Fridge Until Food Spawns",
-    "Turn Down the Music, I'm Trying to See!",
+    "Never Say 'Quick Question' At 4:59 PM...",
     "He ruined my life and I said thank you",
     "Why You Should NEVER Read Page 42",
-    "Why do introverts always do this at parties?",
-    "Why is finding the tape edge an Olympic sport?",
-    "Anything To Avoid Taxi Small Talk...",
-    "The \"Urgent\" 4:59 PM Friday Email",
-    "The Worst Audio Bug in Gaming History",
-    "The Worst Mistake You Can Make at 3AM",
-    "The Worst Audience For Parallel Parking",
-    "Intelligence vs Wisdom vs Knowledge in a Deadly Maze"
+    "Why do introverts always do this at parties?"
   ],
   "last_90d": [
-    8810,
-    1418,
-    16,
-    43.95,
-    8
+    12820,
+    2568,
+    18,
+    48.56,
+    11
   ],
   "last_90d_columns": [
     "views",
@@ -93,27 +93,35 @@
   "geography": [
     [
       "US",
-      4227
-    ],
-    [
-      "IN",
-      507
+      7128
     ],
     [
       "PH",
-      414
+      679
+    ],
+    [
+      "IN",
+      541
     ],
     [
       "GB",
-      359
+      464
     ],
     [
       "ID",
-      224
+      302
     ],
     [
       "ZA",
-      120
+      146
+    ],
+    [
+      "MY",
+      101
+    ],
+    [
+      "AU",
+      96
     ],
     [
       "DE",
@@ -122,14 +130,6 @@
     [
       "RO",
       86
-    ],
-    [
-      "VN",
-      63
-    ],
-    [
-      "MY",
-      57
     ]
   ],
   "swipe_away_note": "The public APIs do not expose Shorts swipe-away rate. averageViewPercentage is used as the closest retention proxy."
