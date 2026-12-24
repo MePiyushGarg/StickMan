@@ -5,6 +5,8 @@ A GitHub Actions project for producing original anime-inspired stick-figure acti
 ## Publishing target
 - Two Shorts daily: 09:00 and 18:00 IST (UTC cron schedules)
 - One weekly long episode: Sunday 11:00 IST
+- Scheduled runs start 12 hours before publication and upload videos privately with a YouTube `publishAt` time.
+- YouTube makes each scheduled video public at its target time; manual uploads remain private by default.
 - Channel identity: `thestickriot`
 - Series: `RIFTBOUND: THE MOTION WARS`
 
@@ -88,12 +90,12 @@ Variables:
 - `ELEVENLABS_VOICE_ID` (optional)
 - `ALLOW_PUBLIC_UPLOAD` — set to `false` for testing, then `true` after approval
 
-The scheduled workflows remain:
-- `.github/workflows/shorts.yml` — two daily cron entries
-- `.github/workflows/long-video.yml` — weekly Sunday cron
+The scheduled workflows:
+- `.github/workflows/shorts.yml` — starts 12 hours before the two daily release times
+- `.github/workflows/long-video.yml` — starts 12 hours before the Sunday release
 - `.github/workflows/manual-build.yml` — manual render/test
 
-GitHub cron schedules are UTC and may be delayed. The Shorts workflow triggers once per cron entry; each event creates one Short.
+GitHub cron schedules are UTC and may be delayed. The workflows allow up to six hours for rendering; a run that exceeds the limit or starts too late may miss its publication time.
 
 ## Character consistency
 
@@ -113,10 +115,10 @@ Edit the character bible and `PALETTE`/`make_character()` in `blender/animate.py
 ## YouTube upload and thumbnails
 The uploader sends video metadata and then calls `thumbnails.set` for the generated 1280x720 thumbnail. Custom thumbnail eligibility and API limits are controlled by YouTube. YouTube Data API quota and OAuth validity apply.
 
-## Public publishing safety
-The project is configured for public publishing, but the `ALLOW_PUBLIC_UPLOAD` switch defaults to `false`. First render and upload privately, inspect the MP4/audio/thumbnail, confirm all assets are original/licensed, and then set the variable to `true`.
+## Scheduled publishing safety
+Scheduled videos are uploaded privately with their target publication time; YouTube makes them public at that time. Scheduled public releases are blocked unless the Actions variable `ALLOW_PUBLIC_UPLOAD` is set to `true`. Review the MP4, audio, thumbnail, rights and content suitability before enabling it. Without that variable, scheduled runs stop before rendering. Manual uploads remain private by default unless explicitly requested otherwise.
 
-Do not publish automatically until the OAuth channel, metadata, audio levels, video framing, rights and content suitability have been tested. The workflow does not guarantee exact cron execution time.
+The workflow does not guarantee exact cron execution time. If rendering or upload finishes after the target time, the code schedules the next occurrence of that release slot.
 
 ## Cost and operational notes
 - Gemini and ElevenLabs usage may be separately billed.

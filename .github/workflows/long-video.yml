@@ -1,8 +1,8 @@
 name: Build and publish weekly long video
 on:
   schedule:
-    # Sunday 11:00 IST = Sunday 05:30 UTC
-    - cron: "30 5 * * 0"
+    # Start 12 hours before Sunday 11:00 IST.
+    - cron: "30 17 * * 6"
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   long:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,8 +22,13 @@ jobs:
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg blender libegl1
       - run: pip install -r requirements.txt
-      - name: Generate and upload episode
-        run: python -m src.pipeline --kind long
+      - name: Generate and schedule episode
+        run: |
+          if [[ "${{ github.event_name }}" == "schedule" ]]; then
+            python -m src.pipeline --kind long --publish-slot long-weekly
+          else
+            python -m src.pipeline --kind long
+          fi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}

@@ -1,9 +1,9 @@
 name: Build and publish two Shorts daily
 on:
   schedule:
-    # 09:00 IST and 18:00 IST (GitHub cron is UTC)
-    - cron: "30 3 * * *"
-    - cron: "30 12 * * *"
+    # Start 12 hours before the 09:00 IST and 18:00 IST publication times.
+    - cron: "30 15 * * *"
+    - cron: "30 0 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,9 +23,20 @@ jobs:
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg blender libegl1
       - run: pip install -r requirements.txt
-      - name: Generate and upload Short
-        run: python -m src.pipeline --kind short
+      - name: Generate and schedule Short
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "schedule" ]]; then
+            if [[ "$SCHEDULE_CRON" == "30 15 * * *" ]]; then
+              python -m src.pipeline --kind short --publish-slot short-morning
+            else
+              python -m src.pipeline --kind short --publish-slot short-evening
+            fi
+          else
+            python -m src.pipeline --kind short
+          fi
         env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

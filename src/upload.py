@@ -1,4 +1,5 @@
 import json, os, tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
@@ -24,13 +25,28 @@ def youtube_client():
         raise RuntimeError("YouTube OAuth credentials are invalid. Repeat local OAuth.")
     return build("youtube", "v3", credentials=creds)
 
-def upload_video(video_path: Path, story: dict, kind: str, publish_status: str, thumbnail_path: Path | None = None):
+def upload_video(video_path: Path, story: dict, kind: str, publish_status: str, thumbnail_path: Path | None = None, publish_at: datetime | None = None):
     settings = read_json("config/settings.json")
     allow_public = setting("ALLOW_PUBLIC_UPLOAD", "false").lower() == "true"
-    if publish_status == "public" and not allow_public:
-        raise RuntimeError("Public upload blocked: set ALLOW_PUBLIC_UPLOAD=true only after compliance review.")
     if publish_status not in ("private", "public", "unlisted"):
         raise ValueError("publish_status must be private, public or unlisted")
+    if publish_at is not None:
+        if publish_status != "private":
+            raise ValueError("Scheduled public videos must be uploaded with private status.")
+        if not allow_public:
+            raise RuntimeError("Scheduled public release blocked: set ALLOW_PUBLIC_UPLOAD=true only after compliance review.")
+        if publish_at.tzinfo is None or publish_at.utcoffset() is None:
+            raise ValueError("publish_at must be timezone-aware")
+        if publish_at <= datetime.now(timezone.utc):
+            raise ValueError("publish_at must be in the future")
+    elif publish_status == "public" and not allow_public:
+        raise RuntimeError("Public upload blocked: set ALLOW_PUBLIC_UPLOAD=true only after compliance review.")
+    status = {
+        "privacyStatus": publish_status,
+        "selfDeclaredMadeForKids": bool(settings.get("made_for_kids", False))
+    }
+    if publish_at is not None:
+        status["publishAt"] = publish_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     body = {
         "snippet": {
             "title": story["title"][:100],
@@ -38,10 +54,7 @@ def upload_video(video_path: Path, story: dict, kind: str, publish_status: str, 
             "tags": (settings.get("default_tags", []) + story.get("tags", []))[:500],
             "categoryId": settings.get("youtube_category_id", "24")
         },
-        "status": {
-            "privacyStatus": publish_status,
-            "selfDeclaredMadeForKids": bool(settings.get("made_for_kids", False))
-        }
+        "status": status
     }
     youtube = youtube_client()
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", resumable=True, chunksize=8*1024*1024)
