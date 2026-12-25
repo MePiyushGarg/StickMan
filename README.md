@@ -20,7 +20,7 @@ A GitHub Actions project for producing original anime-inspired stick-figure acti
 7. Existing GitHub Actions workflows are preserved and upgraded to install Blender + FFmpeg.
 
 ### Honest quality note
-The Blender pipeline is a functional procedural 2D/3D hybrid starter with stylized stick characters, keyframed poses, scene transitions and camera motion. It is not equivalent to a hand-animated anime production or a polished commercial rig. More advanced choreography, lip-sync, hand-drawn effects and custom character meshes require iterative art direction and testing on your runner.
+The Blender pipeline is a procedural 2D/3D starter. Story scenes now drive city backdrops, rift/scanner/shield/impact effects, camera framing and pose variation. It is still not equivalent to hand-animated anime or a polished commercial rig; choreography, character acting, environments and sound need continued review and iteration.
 
 ## Requirements
 - Python 3.11+
