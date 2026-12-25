@@ -49,4 +49,16 @@ jobs:
           VIDEO_WIDTH: "1080"
           VIDEO_HEIGHT: "1920"
           FPS: "30"
+
+      - name: Save dry-run preview
+        if: ${{ success() && inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-preview-${{ inputs.kind }}-${{ github.run_number }}
+          path: |
+            output/${{ inputs.kind }}_final.mp4
+            output/${{ inputs.kind }}_thumbnail.jpg
+            output/${{ inputs.kind }}_story.json
+          if-no-files-found: error
+          retention-days: 7
           
