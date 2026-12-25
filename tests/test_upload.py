@@ -1,10 +1,11 @@
 import os
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from src.upload import upload_video
+from src.upload import upload_video, youtube_client
 
 
 class FakeRequest:
@@ -30,6 +31,37 @@ class FakeYouTube:
 
 
 class ScheduledUploadTests(unittest.TestCase):
+    def test_youtube_client_builds_refreshable_credentials_from_separate_secrets(self):
+        creds = Mock(valid=True, refresh_token="refresh-token")
+        youtube = object()
+        info = {
+            "token": None,
+            "refresh_token": "refresh-token",
+            "token_uri": "https://oauth2.googleapis.com/token",
+            "client_id": "client-id",
+            "client_secret": "client-secret",
+            "scopes": ["https://www.googleapis.com/auth/youtube.upload"],
+        }
+        with (
+            tempfile.TemporaryDirectory() as root,
+            patch.dict(
+                os.environ,
+                {
+                    "YOUTUBE_CLIENT_ID": "client-id",
+                    "YOUTUBE_CLIENT_SECRET": "client-secret",
+                    "YOUTUBE_REFRESH_TOKEN": "refresh-token",
+                },
+                clear=True,
+            ),
+            patch("src.upload.ROOT", Path(root)),
+            patch("src.upload.Credentials.from_authorized_user_info", return_value=creds) as from_info,
+            patch("src.upload.build", return_value=youtube) as build,
+        ):
+            self.assertIs(youtube_client(), youtube)
+
+        from_info.assert_called_once_with(info, ["https://www.googleapis.com/auth/youtube.upload"])
+        build.assert_called_once_with("youtube", "v3", credentials=creds)
+
     def test_scheduled_upload_is_private_until_publish_at(self):
         youtube = FakeYouTube()
         publish_at = datetime.now(timezone.utc) + timedelta(hours=12)

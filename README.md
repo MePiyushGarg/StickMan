@@ -83,6 +83,7 @@ Repository → Settings → Secrets and variables → Actions.
 Secrets:
 - `GEMINI_API_KEY`
 - `YOUTUBE_TOKEN_JSON`
+- Or all three YouTube secrets: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, and `YOUTUBE_REFRESH_TOKEN`
 - `ELEVENLABS_API_KEY` (optional)
 
 Variables:

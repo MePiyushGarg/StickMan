@@ -28,8 +28,19 @@ def main():
     if args.publish_slot:
         if setting("ALLOW_PUBLIC_UPLOAD", "false").lower() != "true":
             raise SystemExit("Scheduled public release blocked: set the Actions variable ALLOW_PUBLIC_UPLOAD=true.")
-        if not setting("YOUTUBE_TOKEN_JSON") and not (ROOT/"tokens/youtube_token.json").exists():
-            raise SystemExit("Scheduled upload requires YOUTUBE_TOKEN_JSON or tokens/youtube_token.json.")
+        separate_youtube_credentials = all(
+            setting(key)
+            for key in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN")
+        )
+        if (
+            not setting("YOUTUBE_TOKEN_JSON")
+            and not separate_youtube_credentials
+            and not (ROOT/"tokens/youtube_token.json").exists()
+        ):
+            raise SystemExit(
+                "Scheduled upload requires YOUTUBE_TOKEN_JSON, all three separate YouTube "
+                "OAuth secrets, or tokens/youtube_token.json."
+            )
         publish_at = scheduled_publish_at(args.publish_slot)
         print(f"Video will be scheduled to publish at {publish_at.isoformat()}.")
     story=generate_story(args.kind)

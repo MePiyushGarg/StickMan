@@ -15,11 +15,28 @@ def youtube_client():
         info = json.loads(raw)
     else:
         token_path = ROOT / "tokens/youtube_token.json"
-        if not token_path.exists():
-            raise RuntimeError("Missing YOUTUBE_TOKEN_JSON or tokens/youtube_token.json")
-        info = json.loads(token_path.read_text(encoding="utf-8"))
+        client_id = setting("YOUTUBE_CLIENT_ID")
+        client_secret = setting("YOUTUBE_CLIENT_SECRET")
+        refresh_token = setting("YOUTUBE_REFRESH_TOKEN")
+        if client_id and client_secret and refresh_token:
+            info = {
+                "token": None,
+                "refresh_token": refresh_token,
+                "token_uri": "https://oauth2.googleapis.com/token",
+                "client_id": client_id,
+                "client_secret": client_secret,
+                "scopes": SCOPES,
+            }
+        elif token_path.exists():
+            info = json.loads(token_path.read_text(encoding="utf-8"))
+        else:
+            raise RuntimeError(
+                "Provide YOUTUBE_TOKEN_JSON, all three secrets "
+                "(YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN), "
+                "or tokens/youtube_token.json."
+            )
     creds = Credentials.from_authorized_user_info(info, SCOPES)
-    if creds.expired and creds.refresh_token:
+    if not creds.valid and creds.refresh_token:
         creds.refresh(Request())
     if not creds.valid:
         raise RuntimeError("YouTube OAuth credentials are invalid. Repeat local OAuth.")
